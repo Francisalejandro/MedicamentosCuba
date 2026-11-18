@@ -1,0 +1,11 @@
+# Dependencias de MedicamentosCuba - etapa de estructura inicial
+# Versión de Django comprobada en el entorno de desarrollo: 6.0.5
+Django==6.0.5
+
+# ---------------------------------------------------------------------------
+# Pendiente para la etapa de PostgreSQL (no instalar todavía):
+#
+# psycopg[binary]>=3.2
+#
+# Se añadirá cuando se configure la base de datos definitiva.
+# ---------------------------------------------------------------------------
