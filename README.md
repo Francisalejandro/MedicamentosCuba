@@ -13,7 +13,7 @@ las farmacias de Cuba**, de forma rápida y centralizada.
 | --- | --- |
 | Lenguaje | Python 3.13 |
 | Backend | Django 6.0 |
-| Base de datos | PostgreSQL (definitiva, pendiente) · SQLite (temporal, desarrollo) |
+| Base de datos | PostgreSQL
 | Frontend | HTML5, CSS3 y JavaScript |
 
 ## Estructura del proyecto
