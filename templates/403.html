@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso denegado · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card">
+        <p class="eyebrow">Acceso restringido</p>
+        <h1>No puedes acceder a esta sección</h1>
+        <p class="auth__subtitle">
+            Tu cuenta no tiene el rol necesario para entrar en esta área. Si
+            crees que es un error, contacta con la administración de la
+            plataforma.
+        </p>
+        {% if user.is_authenticated %}
+            {% if user.is_platform_admin %}
+                <a class="button button--block" href="{% url 'admin_dashboard' %}">Volver a mi panel</a>
+            {% elif user.is_pharmacy_worker %}
+                <a class="button button--block" href="{% url 'pharmacy_dashboard' %}">Volver a mi panel</a>
+            {% else %}
+                <a class="button button--block" href="{% url 'citizen_dashboard' %}">Volver a mi panel</a>
+            {% endif %}
+        {% else %}
+            <a class="button button--block" href="{% url 'login' %}">Iniciar sesión</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

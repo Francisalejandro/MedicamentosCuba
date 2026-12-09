@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo|default:"Búsqueda no válida" }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="empty-state" role="alert">
+    <p class="eyebrow">Filtros no válidos</p>
+    <h1>{{ titulo|default:"No se pudo completar la consulta" }}</h1>
+    {% if errores %}
+    <ul class="error-list">
+        {% for error in errores %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p>
+        Corrige los datos de la dirección o empieza una búsqueda nueva. Los
+        filtros territoriales deben pertenecer a la misma provincia.
+    </p>
+    <div class="empty-state__actions">
+        <a class="button" href="{% url 'buscar_medicamentos' %}">Nueva búsqueda</a>
+        <a class="button button--ghost" href="{% url 'home' %}">Volver al inicio</a>
+    </div>
+</section>
+{% endblock %}

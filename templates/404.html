@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card">
+        <p class="eyebrow">Error 404</p>
+        <h1>No encontramos esta página</h1>
+        <p class="auth__subtitle">
+            La dirección que has escrito no existe o la sección todavía no está
+            disponible.
+        </p>
+        <a class="button button--block" href="{% url 'home' %}">Volver al inicio</a>
+    </div>
+</section>
+{% endblock %}

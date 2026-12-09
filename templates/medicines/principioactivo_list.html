@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Principios activos · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Catálogo</p>
+    <h1>Principios activos</h1>
+    <p class="panel__lead">
+        Catálogo reutilizable de sustancias activas. Los principios
+        deshabilitados no se ofrecen al registrar medicamentos nuevos.
+    </p>
+</header>
+<div class="toolbar">
+    <a class="button" href="{% url 'principioactivo_create' %}"><span aria-hidden="true">+</span> Nuevo principio activo</a>
+    <a class="button button--ghost" href="{% url 'admin_dashboard' %}"><span aria-hidden="true">←</span> Volver al panel</a>
+</div>
+
+<form class="filters" method="get" action="{% url 'principioactivo_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-q">Buscar</label>
+        <input id="filtro-q" type="search" name="q" value="{{ filtros.q }}" placeholder="Nombre del principio activo">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+            <option value="">Todos</option>
+            <option value="habilitados"{% if filtros.estado == 'habilitados' %} selected{% endif %}>Habilitados</option>
+            <option value="deshabilitados"{% if filtros.estado == 'deshabilitados' %} selected{% endif %}>Deshabilitados</option>
+        </select>
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'principioactivo_list' %}">Limpiar</a>
+    </div>
+</form>
+
+{% if principios %}
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha de creación</th>
+                <th scope="col">Última actualización</th>
+                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for principio in principios %}
+            <tr>
+                <td data-label="Nombre">{{ principio.nombre }}</td>
+                <td data-label="Estado">
+                    {% if principio.habilitado %}<span class="badge badge--success">Habilitado</span>{% else %}<span class="badge badge--muted">Deshabilitado</span>{% endif %}
+                </td>
+                <td data-label="Fecha de creación">{{ principio.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                <td data-label="Última actualización">{{ principio.fecha_actualizacion|date:"d/m/Y H:i" }}</td>
+                <td data-label="Acciones">
+                    <a class="table__action" href="{% url 'principioactivo_update' principio.pk %}">Editar</a>
+                    <a class="table__action" href="{% url 'principioactivo_toggle' principio.pk %}">
+                        {% if principio.habilitado %}Deshabilitar{% else %}Habilitar{% endif %}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Paginación de principios activos">
+    {% if page_obj.has_previous %}<a class="button button--ghost button--small" href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Anterior</a>{% endif %}
+    <span class="pagination__status">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="button button--ghost button--small" href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente →</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="notice notice--info" role="status">No se encontraron principios activos.</div>
+{% endif %}
+{% endblock %}

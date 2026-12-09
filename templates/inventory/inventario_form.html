@@ -1,0 +1,20 @@
+{% extends "inventory/_operacion_base.html" %}
+
+{% block aviso %}
+{% if sin_medicamentos %}
+<div class="notice notice--info" role="status">
+    <p>
+        No hay medicamentos activos disponibles en el catálogo. Un administrador
+        debe cargar los medicamentos antes de registrar existencias. Mientras
+        tanto, no puedes registrar este inventario.
+    </p>
+</div>
+{% else %}
+<div class="notice notice--info" role="status">
+    <p>
+        El registro inicial crea el inventario del medicamento en tu farmacia.
+        Si la cantidad es cero, el medicamento quedará registrado como agotado.
+    </p>
+</div>
+{% endif %}
+{% endblock %}

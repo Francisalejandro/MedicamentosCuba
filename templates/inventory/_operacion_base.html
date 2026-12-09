@@ -1,0 +1,107 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}{{ titulo }} · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área del trabajador de farmacia{% endblock %}
+
+{% block section_label %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Mi farmacia · {{ etiqueta_operacion }}</p>
+    <h1>{{ titulo }}</h1>
+    <p class="app-welcome__lead">{{ subtitulo }}</p>
+</header>
+
+<nav class="toolbar" aria-label="Navegación de la operación">
+    <a class="button button--ghost" href="{{ cancel_url }}">
+        <span aria-hidden="true">←</span> Cancelar y volver
+    </a>
+    <a class="button button--ghost" href="{% url 'inventario_list' %}">
+        Ver existencias
+    </a>
+    {% if inventario %}
+        <a class="button button--ghost"
+           href="{% url 'movimiento_list' %}?medicamento={{ inventario.medicamento_id }}">
+            Ver historial del medicamento
+        </a>
+    {% endif %}
+</nav>
+
+<section class="detail-card" aria-labelledby="contexto-operacion">
+    <h2 id="contexto-operacion">
+        {% if inventario %}Existencias actuales{% else %}Farmacia de destino{% endif %}
+    </h2>
+    <dl class="detail-grid">
+        <div>
+            <dt>Farmacia</dt>
+            <dd>{{ farmacia.nombre }} ({{ farmacia.codigo }})</dd>
+        </div>
+        <div>
+            <dt>Municipio y provincia</dt>
+            <dd>
+                {{ farmacia.municipio.nombre }},
+                {{ farmacia.municipio.provincia.nombre }}
+            </dd>
+        </div>
+        {% if inventario %}
+            <div>
+                <dt>Medicamento</dt>
+                <dd>{{ inventario.medicamento.nombre }}</dd>
+            </div>
+            <div>
+                <dt>Concentración y presentación</dt>
+                <dd>
+                    {{ inventario.medicamento.concentracion }} ·
+                    {{ inventario.medicamento.presentacion }}
+                </dd>
+            </div>
+            <div>
+                <dt>Cantidad actual</dt>
+                <dd><strong>{{ inventario.cantidad }}</strong></dd>
+            </div>
+            <div>
+                <dt>Estado</dt>
+                <dd>
+                    {% if inventario.cantidad %}
+                        <span class="badge badge--success">Disponible</span>
+                    {% else %}
+                        <span class="badge badge--muted">Agotado</span>
+                    {% endif %}
+                </dd>
+            </div>
+        {% endif %}
+    </dl>
+</section>
+
+{% block aviso %}{% endblock %}
+
+<section class="detail-card" aria-labelledby="datos-operacion">
+    <h2 id="datos-operacion">Datos de la operación</h2>
+
+    <form class="form" method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form__alert" role="alert">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            {% if field.is_hidden %}
+                {{ field }}
+            {% else %}
+                {% include "accounts/_field.html" with field=field %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="toolbar toolbar--stack">
+            <button class="button" type="submit"{% if sin_medicamentos %} disabled{% endif %}>{{ boton }}</button>
+            <a class="button button--ghost" href="{{ cancel_url }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

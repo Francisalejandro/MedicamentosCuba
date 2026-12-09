@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de auditoría #{{ registro.pk }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Auditoría</p>
+    <h1>Registro #{{ registro.pk }}</h1>
+    <p class="panel__lead">Detalle de solo lectura de una operación registrada.</p>
+</header>
+
+<section class="detail-card" aria-labelledby="detalle-auditoria">
+    <h2 id="detalle-auditoria">Datos del registro</h2>
+    <dl class="detail-grid">
+        <div>
+            <dt>Fecha y hora</dt>
+            <dd>{{ registro.fecha|date:"d/m/Y H:i:s" }}</dd>
+        </div>
+        <div>
+            <dt>Responsable</dt>
+            <dd>
+                {% if registro.actor %}
+                    {{ registro.actor.get_full_name|default:registro.actor_username }}
+                {% else %}
+                    {{ registro.actor_username|default:"Usuario eliminado" }}
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Operación</dt>
+            <dd><span class="badge">{{ registro.get_operacion_display }}</span></dd>
+        </div>
+        <div>
+            <dt>Objeto afectado</dt>
+            <dd>{{ registro.objeto_afectado }}</dd>
+        </div>
+        <div>
+            <dt>Resultado</dt>
+            <dd><span class="badge badge--success">{{ registro.get_resultado_display }}</span></dd>
+        </div>
+        <div>
+            <dt>Descripción</dt>
+            <dd>{{ registro.descripcion }}</dd>
+        </div>
+    </dl>
+</section>
+
+<div class="toolbar">
+    <a class="button button--ghost" href="{% url 'audit_list' %}">
+        <span aria-hidden="true">←</span> Volver al historial
+    </a>
+</div>
+{% endblock %}

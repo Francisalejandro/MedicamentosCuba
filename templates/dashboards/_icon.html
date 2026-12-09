@@ -1,0 +1,49 @@
+<span class="app-icon" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        {% if icon == "layout-dashboard" or icon == "panel" %}
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect>
+        {% elif icon == "users" %}
+            <circle cx="9" cy="7.5" r="3.5"></circle>
+            <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+            <path d="M17 8h4M19 6v4"></path>
+        {% elif icon == "hospital" or icon == "building" or icon == "farmacias" %}
+            <path d="M4 20V9l8-5 8 5v11"></path>
+            <path d="M9 20v-6h6v6"></path>
+            <path d="M12 8v4M10 10h4"></path>
+        {% elif icon == "pill" or icon == "medicine" or icon == "medicamentos" %}
+            <rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"></rect>
+            <path d="m9 9 6 6"></path>
+        {% elif icon == "flask-conical" or icon == "principios-activos" %}
+            <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"></path>
+            <path d="M7.5 15h9"></path>
+        {% elif icon == "clipboard-list" or icon == "clipboard" or icon == "solicitudes" %}
+            <rect x="6" y="5" width="12" height="16" rx="2"></rect>
+            <path d="M9 4h6v3H9z"></path>
+            <path d="M9 12h6M9 16h4"></path>
+        {% elif icon == "boxes" or icon == "box" or icon == "inventario" or icon == "existencias" %}
+            <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"></path>
+            <path d="m4 7.5 8 4.5 8-4.5M12 12v9"></path>
+        {% elif icon == "arrow-left-right" or icon == "movimientos" %}
+            <path d="M4 12h16"></path>
+            <path d="m8 8-4 4 4 4M16 8l4 4-4 4"></path>
+        {% elif icon == "file-clock" or icon == "audit" or icon == "auditoria" %}
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5"></path>
+            <circle cx="12" cy="14" r="3"></circle>
+            <path d="M12 12.5V14l1.5 1"></path>
+        {% elif icon == "user-round" or icon == "perfil" %}
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"></path>
+        {% elif icon == "info" %}
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 11v5M12 8h.01"></path>
+        {% else %}
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <path d="M8 9h8M8 13h8M8 17h5"></path>
+        {% endif %}
+    </svg>
+</span>

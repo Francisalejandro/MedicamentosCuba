@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ municipio.nombre }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Territorio</p>
+    <h1>{{ municipio.nombre }}</h1>
+    <p class="panel__lead">Código CoDPA: {{ municipio.codigo }} · Provincia: {{ municipio.provincia.nombre }}</p>
+</header>
+<div class="toolbar">
+    <a class="button" href="{% url 'municipio_update' municipio.pk %}">Editar municipio</a>
+    <a class="button button--ghost" href="{% url 'municipio_list' %}"><span aria-hidden="true">←</span> Volver a municipios</a>
+</div>
+<section class="detail-card">
+    <h2>Farmacias del municipio</h2>
+    {% if farmacias %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th scope="col">Farmacia</th><th scope="col">Código</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+                {% for farmacia in farmacias %}
+                <tr>
+                    <td data-label="Farmacia"><a href="{% url 'farmacia_detail' farmacia.pk %}">{{ farmacia.nombre }}</a></td>
+                    <td data-label="Código">{{ farmacia.codigo }}</td>
+                    <td data-label="Estado">{% if farmacia.activa %}<span class="badge badge--success">Activa</span>{% else %}<span class="badge badge--muted">Suspendida</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p class="detail-note">Todavía no hay farmacias en este municipio.</p>{% endif %}
+</section>
+{% endblock %}

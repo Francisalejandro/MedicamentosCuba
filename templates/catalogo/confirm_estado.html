@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card">
+        <p class="eyebrow">Administración · Confirmación</p>
+        <h1>{{ titulo }}</h1>
+        <p class="auth__subtitle">{{ mensaje }}</p>
+        <div class="notice notice--warning" role="alert">
+            La operación se registrará en el historial de auditoría. El registro
+            afectado se conserva; no se elimina.
+        </div>
+        <form class="form" method="post" novalidate>
+            {% csrf_token %}
+            <div class="toolbar toolbar--stack">
+                <button class="button button--danger" type="submit">Confirmar</button>
+                <a class="button button--ghost" href="{{ cancel_url }}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

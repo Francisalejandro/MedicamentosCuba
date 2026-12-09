@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ficha.nombre }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Ruta de navegación">
+    <a href="{% url 'home' %}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'buscar_medicamentos' %}{% if consulta_qs %}?{{ consulta_qs }}{% endif %}">Medicamentos</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ ficha.nombre }}</span>
+</nav>
+
+<div class="detail-actions">
+    <a class="button button--ghost button--small"
+       href="{% url 'buscar_medicamentos' %}{% if consulta_qs %}?{{ consulta_qs }}{% endif %}">
+        ← Volver a los resultados
+    </a>
+</div>
+
+<article class="detail-card medicine-detail">
+    <header class="medicine-detail__header">
+        <div>
+            <p class="eyebrow">Ficha pública del medicamento</p>
+            <h1>{{ ficha.nombre }}</h1>
+        </div>
+    </header>
+
+    <div class="stock stock--{{ estado.clase }}">
+        <p class="stock__label">
+            <span class="stock-dot" aria-hidden="true"></span>
+            {{ estado.etiqueta }}
+        </p>
+        <p class="stock__description">{{ estado.descripcion }}</p>
+        <p class="stock__meta">{{ estado.ayuda }}</p>
+    </div>
+
+    <dl class="detail-grid medicine-detail__grid">
+        <div>
+            <dt>Concentración</dt>
+            <dd>{{ ficha.concentracion|default:"No especificada" }}</dd>
+        </div>
+        <div>
+            <dt>Forma farmacéutica</dt>
+            <dd>{{ ficha.forma_farmaceutica|default:"No especificada" }}</dd>
+        </div>
+        <div>
+            <dt>Presentación comercial</dt>
+            <dd>{{ ficha.presentacion_comercial|default:"No especificada" }}</dd>
+        </div>
+        <div>
+            <dt>Contenido del envase</dt>
+            <dd>{{ ficha.contenido_envase|default:"No especificado" }}</dd>
+        </div>
+    </dl>
+
+    <section class="medicine-detail__principles" aria-labelledby="principios-title">
+        <h2 id="principios-title">Principios activos</h2>
+        <p class="medicine-detail__note">Se muestran en el orden documentado.</p>
+        <ul class="principle-list">
+            {% for principio in ficha.principios %}
+            <li class="principle-chip">{{ principio }}</li>
+            {% empty %}
+            <li class="principle-chip principle-chip--empty">No especificados</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <p class="notice notice--info" role="note">
+        Las existencias son información reportada por las farmacias y pueden
+        cambiar. <strong>No constituyen una garantía de disponibilidad.</strong>
+    </p>
+</article>
+
+<section class="detail-card" aria-labelledby="farmacias-title">
+    <header class="pharmacies-header">
+        <div>
+            <p class="eyebrow">Existencias reportadas</p>
+            <h2 id="farmacias-title">Farmacias con inventario registrado</h2>
+            <p class="panel__lead">Ámbito consultado: <strong>{{ ambito }}</strong>.</p>
+        </div>
+    </header>
+
+    {% if hay_inventarios %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Farmacia</th>
+                    <th scope="col">Provincia</th>
+                    <th scope="col">Municipio</th>
+                    <th scope="col">Cantidad reportada</th>
+                    <th scope="col">Fecha de actualización</th>
+                    <th scope="col">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registro in ficha.inventarios %}
+                <tr>
+                    <td data-label="Farmacia">{{ registro.farmacia }}</td>
+                    <td data-label="Provincia">{{ registro.provincia }}</td>
+                    <td data-label="Municipio">{{ registro.municipio }}</td>
+                    <td data-label="Cantidad reportada">{{ registro.cantidad }} unidad{{ registro.cantidad|pluralize:"es" }}</td>
+                    <td data-label="Fecha de actualización">
+                        {% if registro.fecha_actualizacion %}
+                            {{ registro.fecha_actualizacion|date:"d/m/Y H:i" }}
+                        {% else %}
+                            No registrada
+                        {% endif %}
+                    </td>
+                    <td data-label="Estado">
+                        {% if registro.estado == "reportada" %}
+                        <span class="badge badge--success">Existencia reportada</span>
+                        {% else %}
+                        <span class="badge badge--muted">Registro agotado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="detail-note detail-note--spaced">
+        La cantidad corresponde al último registro de inventario de cada
+        farmacia activa. Confirma la disponibilidad directamente en el
+        establecimiento.
+    </p>
+    {% else %}
+    <div class="empty-state empty-state--compact" role="status">
+        <h3>No hay información de inventario registrada</h3>
+        <p>
+            No existen inventarios de este medicamento en <strong>{{ ambito }}</strong>
+            para farmacias activas. Esto no significa que la cantidad sea cero ni
+            que el medicamento no exista en el país.
+        </p>
+        <div class="empty-state__actions">
+            {% if con_ambito %}
+            <a class="button button--ghost" href="{% url 'detalle_medicamento' ficha.id %}">Consultar en todo el país</a>
+            {% endif %}
+            <a class="button" href="{% url 'buscar_medicamentos' %}">Buscar otro medicamento</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <p class="detail-note detail-note--spaced">
+        Por privacidad no se muestran el código interno, la dirección, el punto
+        de referencia, el teléfono ni las coordenadas de las farmacias. Tampoco
+        se publican datos de trabajadores, movimientos internos ni auditorías.
+    </p>
+</section>
+{% endblock %}

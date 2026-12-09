@@ -1,0 +1,11 @@
+{% extends "inventory/_operacion_base.html" %}
+
+{% block aviso %}
+<div class="notice notice--info" role="status">
+    <p>
+        La salida descuenta presentaciones de las existencias actuales. No
+        puedes retirar más de las disponibles; si retiras todas, el medicamento
+        quedará agotado.
+    </p>
+</div>
+{% endblock %}

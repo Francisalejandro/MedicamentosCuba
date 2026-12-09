@@ -1,0 +1,23 @@
+{% if provisional or disabled or clave == 'inventario' %}
+<div class="module-card{% if provisional or clave == 'inventario' %} module-card--provisional{% endif %}{% if disabled %} module-card--disabled{% endif %}"
+     aria-disabled="true">
+{% else %}
+<a class="module-card" href="{% url panel clave %}">
+{% endif %}
+    <div class="module-card__header">
+        <h2 class="module-card__title">{{ titulo }}</h2>
+        {% if disabled %}<span class="module-card__tag">Sin asignación</span>
+        {% elif provisional or clave == 'inventario' %}<span class="module-card__tag">En preparación</span>{% endif %}
+        {% include "dashboards/_icon.html" with icon=clave %}
+    </div>
+    <p class="module-card__text">{{ descripcion }}</p>
+    {% if provisional or disabled or clave == 'inventario' %}
+        <span class="module-card__action module-card__action--inactive">No disponible todavía</span>
+    {% else %}
+        <span class="module-card__action">Entrar <span aria-hidden="true">→</span></span>
+    {% endif %}
+{% if provisional or disabled or clave == 'inventario' %}
+</div>
+{% else %}
+</a>
+{% endif %}

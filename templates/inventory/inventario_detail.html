@@ -1,0 +1,143 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}{{ inventario.medicamento.nombre }} · Existencias · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área del trabajador de farmacia{% endblock %}
+
+{% block section_label %}Detalle de existencias{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Mi farmacia · Consulta</p>
+    <h1>{{ inventario.medicamento.nombre }}</h1>
+    <p class="app-welcome__lead">
+        {{ inventario.medicamento.concentracion }} ·
+        {{ inventario.medicamento.presentacion }}
+    </p>
+</header>
+
+<nav class="toolbar" aria-label="Navegación de inventario">
+    <a class="button button--ghost" href="{% url 'inventario_list' %}">
+        <span aria-hidden="true">←</span> Volver a existencias
+    </a>
+    <a class="button button--ghost"
+       href="{% url 'movimiento_list' %}?medicamento={{ inventario.medicamento_id }}">
+        Ver historial de este medicamento
+    </a>
+    <a class="button button--ghost" href="{% url 'pharmacy_dashboard' %}">
+        Volver al panel
+    </a>
+</nav>
+
+<nav class="toolbar" aria-label="Acciones sobre las existencias">
+    <a class="button" href="{% url 'inventario_entrada' inventario.pk %}">
+        Registrar entrada
+    </a>
+    <a class="button button--ghost" href="{% url 'inventario_salida' inventario.pk %}">
+        Registrar salida
+    </a>
+    <a class="button button--ghost" href="{% url 'inventario_correccion' inventario.pk %}">
+        Corregir existencias
+    </a>
+</nav>
+
+<section class="detail-card" aria-labelledby="datos-inventario">
+    <h2 id="datos-inventario">Datos del inventario</h2>
+    <dl class="detail-grid">
+        <div>
+            <dt>Medicamento</dt>
+            <dd>{{ inventario.medicamento.nombre }}</dd>
+        </div>
+        <div>
+            <dt>Principio activo</dt>
+            <dd>{{ inventario.medicamento.principio_activo }}</dd>
+        </div>
+        <div>
+            <dt>Concentración</dt>
+            <dd>{{ inventario.medicamento.concentracion }}</dd>
+        </div>
+        <div>
+            <dt>Presentación</dt>
+            <dd>{{ inventario.medicamento.presentacion }}</dd>
+        </div>
+        <div>
+            <dt>Farmacia</dt>
+            <dd>{{ inventario.farmacia.nombre }} ({{ inventario.farmacia.codigo }})</dd>
+        </div>
+        <div>
+            <dt>Municipio y provincia</dt>
+            <dd>
+                {{ inventario.farmacia.municipio.nombre }},
+                {{ inventario.farmacia.municipio.provincia.nombre }}
+            </dd>
+        </div>
+        <div>
+            <dt>Cantidad actual</dt>
+            <dd>{{ inventario.cantidad }}</dd>
+        </div>
+        <div>
+            <dt>Estado de existencias</dt>
+            <dd>
+                {% if inventario.cantidad %}
+                    <span class="badge badge--success">Disponible</span>
+                {% else %}
+                    <span class="badge badge--muted">Agotado</span>
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Última actualización</dt>
+            <dd>{{ inventario.fecha_actualizacion|date:"d/m/Y H:i" }}</dd>
+        </div>
+    </dl>
+</section>
+
+<section class="detail-card" aria-labelledby="movimientos-recientes">
+    <h2 id="movimientos-recientes">Movimientos recientes</h2>
+    {% if movimientos %}
+        <div class="table-wrap">
+            <table class="table">
+                <caption class="visually-hidden">
+                    Últimos movimientos registrados para este inventario.
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Cantidad anterior</th>
+                        <th scope="col">Cantidad nueva</th>
+                        <th scope="col">Trabajador</th>
+                        <th scope="col">Observación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movimiento in movimientos %}
+                        <tr>
+                            <td data-label="Fecha">{{ movimiento.fecha|date:"d/m/Y H:i" }}</td>
+                            <td data-label="Tipo">
+                                <span class="badge">{{ movimiento.get_tipo_display }}</span>
+                            </td>
+                            <td data-label="Cantidad anterior">{{ movimiento.cantidad_anterior }}</td>
+                            <td data-label="Cantidad nueva">{{ movimiento.cantidad_nueva }}</td>
+                            <td data-label="Trabajador">
+                                {{ movimiento.trabajador.get_full_name|default:movimiento.trabajador.username }}
+                            </td>
+                            <td data-label="Observación">{{ movimiento.observacion|default:"—" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="detail-note">
+            Todavía no hay movimientos registrados para este inventario.
+        </p>
+    {% endif %}
+</section>
+
+<div class="notice notice--info" role="status">
+    Esta ficha es de solo lectura. La cantidad no se modifica desde esta vista.
+    Para cambiarla usa las acciones de entrada, salida o corrección; cada cambio
+    queda en el historial.
+</div>
+{% endblock %}

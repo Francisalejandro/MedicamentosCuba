@@ -1,0 +1,22 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Mi panel · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área del ciudadano{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Mi espacio</p>
+    <h1>Hola, {{ user.get_full_name|default:user.username }}</h1>
+    <p class="app-welcome__lead">
+        Consulta medicamentos y farmacias, y revisa los datos de tu cuenta desde
+        un mismo lugar.
+    </p>
+</header>
+
+<section class="module-grid" aria-label="Accesos del ciudadano">
+    {% for clave, datos in secciones.items %}
+        {% include "dashboards/_module_card.html" with titulo=datos.0 descripcion=datos.1 clave=clave provisional=True %}
+    {% endfor %}
+</section>
+{% endblock %}

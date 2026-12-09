@@ -1,0 +1,33 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Administración · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área de administración{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Panel de control</p>
+    <h1>Hola, {{ user.get_full_name|default:user.username }}</h1>
+    <p class="app-welcome__lead">
+        Gestiona usuarios, farmacias y el catálogo de medicamentos, y supervisa
+        el funcionamiento de la plataforma.
+    </p>
+</header>
+
+<section class="module-grid" aria-label="Accesos de administración">
+    {% for clave, datos in secciones.items %}
+        {% include "dashboards/_module_card.html" with titulo=datos.0 descripcion=datos.1 clave=clave %}
+    {% endfor %}
+</section>
+
+<div class="app-notice" role="status">
+    <span class="app-notice__icon" aria-hidden="true">
+        {% include "dashboards/_icon.html" with icon="info" %}
+    </span>
+    <p>
+        El inventario es de solo lectura en la administración. Las existencias se
+        modifican desde la gestión de cada farmacia, dejando el movimiento
+        correspondiente en el historial.
+    </p>
+</div>
+{% endblock %}

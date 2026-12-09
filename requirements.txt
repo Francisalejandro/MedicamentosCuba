@@ -1,11 +1,16 @@
-# Dependencias de MedicamentosCuba - etapa de estructura inicial
+# Dependencias de MedicamentosCuba
 # Versión de Django comprobada en el entorno de desarrollo: 6.0.5
 Django==6.0.5
 
-# ---------------------------------------------------------------------------
-# Pendiente para la etapa de PostgreSQL (no instalar todavía):
-#
-# psycopg[binary]>=3.2
-#
-# Se añadirá cuando se configure la base de datos definitiva.
-# ---------------------------------------------------------------------------
+# Controlador oficial de PostgreSQL para Django.
+# La distribución binaria incluye libpq y no requiere compilar nada en Windows.
+psycopg[binary]>=3.2,<4
+
+# Similitud de cadenas para la búsqueda aproximada del Buscador V2 (etapa E).
+# La distribución binaria no requiere compilar nada en Windows.
+rapidfuzz==3.14.7
+
+# Bot de Telegram (Fase 4): interfaz de consulta del Buscador V2.
+# Interfaz asíncrona de la Bot API; se ejecuta como proceso independiente
+# (py manage.py runbot) mediante long polling.
+python-telegram-bot==21.11.1

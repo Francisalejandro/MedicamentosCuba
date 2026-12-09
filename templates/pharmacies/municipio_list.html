@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Municipios · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Territorio</p>
+    <h1>Municipios</h1>
+</header>
+<div class="toolbar">
+    <a class="button" href="{% url 'municipio_create' %}"><span aria-hidden="true">+</span> Nuevo municipio</a>
+    <a class="button button--ghost" href="{% url 'admin_dashboard' %}"><span aria-hidden="true">←</span> Volver al panel</a>
+</div>
+<form class="filters" method="get" action="{% url 'municipio_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-q">Buscar</label>
+        <input id="filtro-q" type="search" name="q" value="{{ filtros.q }}" placeholder="Municipio o provincia">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-provincia">Provincia</label>
+        <select id="filtro-provincia" name="provincia">
+            <option value="">Todas</option>
+            {% for provincia in provincias %}<option value="{{ provincia.pk }}"{% if filtros.provincia == provincia.pk|stringformat:'s' %} selected{% endif %}>{{ provincia.nombre }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'municipio_list' %}">Limpiar</a>
+    </div>
+</form>
+{% if municipios %}
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr><th scope="col">Código</th><th scope="col">Municipio</th><th scope="col">Provincia</th><th scope="col">Farmacias</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
+        <tbody>
+            {% for municipio in municipios %}
+            <tr>
+                <td data-label="Código">{{ municipio.codigo }}</td>
+                <td data-label="Municipio"><a href="{% url 'municipio_detail' municipio.pk %}">{{ municipio.nombre }}</a></td>
+                <td data-label="Provincia">{{ municipio.provincia.nombre }}</td>
+                <td data-label="Farmacias">{{ municipio.farmacias.count }}</td>
+                <td data-label="Acciones"><a class="table__action" href="{% url 'municipio_detail' municipio.pk %}">Ver detalle</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}<div class="notice notice--info" role="status">No se encontraron municipios.</div>{% endif %}
+{% endblock %}

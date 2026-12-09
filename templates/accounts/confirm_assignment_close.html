@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Cerrar asignación · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card auth__card--wide">
+        <p class="eyebrow">Administración · Confirmación</p>
+        <h1>Cerrar asignación</h1>
+
+        <p class="auth__subtitle">
+            Vas a cerrar la asignación de
+            <strong>{{ trabajador.get_full_name|default:trabajador.username }}</strong>
+            a la farmacia <strong>{{ asignacion.farmacia.nombre }}</strong>
+            ({{ asignacion.farmacia.codigo }}).
+        </p>
+
+        <div class="notice notice--warning" role="alert">
+            La asignación no se eliminará: quedará cerrada y se conservará en el
+            historial laboral del trabajador.
+        </div>
+
+        <dl class="credentials">
+            <div>
+                <dt>Fecha de inicio</dt>
+                <dd>{{ asignacion.fecha_inicio|date:"d/m/Y" }}</dd>
+            </div>
+            <div>
+                <dt>Farmacia</dt>
+                <dd>
+                    {{ asignacion.farmacia.nombre }} ·
+                    {{ asignacion.farmacia.municipio.nombre }},
+                    {{ asignacion.farmacia.municipio.provincia.nombre }}
+                </dd>
+            </div>
+        </dl>
+
+        <form class="form" method="post" novalidate>
+            {% csrf_token %}
+            <div class="toolbar toolbar--stack">
+                <button class="button button--danger" type="submit">
+                    Sí, cerrar la asignación
+                </button>
+                <a class="button button--ghost"
+                   href="{% url 'admin_user_detail' trabajador.pk %}">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

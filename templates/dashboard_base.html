@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block body_class %} app-dashboard{% endblock %}
+
+{% block app_shell %}
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" data-sidebar aria-label="Navegación lateral del panel">
+        <a class="app-sidebar__brand" href="{% url 'home' %}">
+            <span class="app-sidebar__mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7.5v9M7.5 12h9"></path>
+                </svg>
+            </span>
+            <span>MedicamentosCuba</span>
+        </a>
+
+        <nav class="app-sidebar__nav" aria-label="Módulos del panel">
+            {% include "dashboards/_sidebar_nav.html" %}
+        </nav>
+
+        <div class="app-sidebar__profile">
+            <p class="app-sidebar__profile-label">Sesión iniciada</p>
+            <p class="app-sidebar__profile-name">{{ user.get_full_name|default:user.username }}</p>
+            <p class="app-sidebar__profile-role">{{ user.get_role_display }}</p>
+        </div>
+    </aside>
+
+    <div class="app-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+    <div class="app-workspace">
+        <header class="app-topbar">
+            <button class="app-topbar__toggle" type="button"
+                    data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+
+            <nav class="app-breadcrumb" aria-label="Ruta de navegación">
+                <span class="app-breadcrumb__area">{% block area_label %}Panel interno{% endblock %}</span>
+                <span class="app-breadcrumb__separator" aria-hidden="true">/</span>
+                <span class="app-breadcrumb__current">{% block section_label %}Panel principal{% endblock %}</span>
+            </nav>
+
+            <div class="app-topbar__actions">
+                <span class="app-topbar__identity">
+                    <span class="app-topbar__user">{{ user.get_full_name|default:user.username }}</span>
+                    <span class="app-topbar__role">
+                        {% if user.is_platform_admin %}Administrador{% elif user.is_pharmacy_worker %}Trabajador de farmacia{% else %}Ciudadano{% endif %}
+                    </span>
+                </span>
+                <form class="logout-form" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="button button--small" type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="app-main site-main" id="contenido">
+            {% if messages %}
+                <ul class="messages" role="status" aria-live="polite">
+                    {% for message in messages %}
+                        <li class="message message--{{ message.tags|default:'info' }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer app-footer">
+            <div class="site-footer__inner">
+                <p class="site-footer__brand">
+                    <span class="site-footer__mark" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7.5v9M7.5 12h9"></path>
+                        </svg>
+                    </span>
+                    <span>MedicamentosCuba</span>
+                </p>
+                <p class="site-footer__note">
+                    Disponibilidad con origen y fecha claros. Consulta ciudadana en preparación.
+                </p>
+                <p class="site-footer__legal">© {% now "Y" %} MedicamentosCuba</p>
+            </div>
+        </footer>
+    </div>
+</div>
+{% endblock %}

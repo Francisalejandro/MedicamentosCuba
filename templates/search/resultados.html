@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if filtros.q %}Resultados para «{{ filtros.q }}»{% else %}Medicamentos{% endif %} · MedicamentosCuba
+{% endblock %}
+
+{% block content %}
+<header class="results-header">
+    <p class="eyebrow">Búsqueda pública · {{ ambito }}</p>
+    <h1>{% if filtros.q %}Resultados de búsqueda{% else %}Medicamentos activos{% endif %}</h1>
+    <p class="panel__lead">
+        Consulta las presentaciones del catálogo y las existencias reportadas por
+        las farmacias activas del ámbito seleccionado.
+    </p>
+</header>
+
+<form class="filters filters--public" method="get" action="{% url 'buscar_medicamentos' %}" role="search">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="resultados-q">Medicamento o principio activo</label>
+        <input id="resultados-q"
+               type="search"
+               name="q"
+               value="{{ filtros.q }}"
+               maxlength="120"
+               placeholder="Ej. acetazolamida o ácido fólico"
+               autocomplete="off">
+    </div>
+    {% if buscador_v2 %}
+    <div class="filters__field">
+        <label class="form__label" for="resultados-concentracion">Concentración (opcional)</label>
+        <input id="resultados-concentracion" type="text" name="concentracion"
+               value="{{ filtros.concentracion }}" maxlength="120"
+               placeholder="Ej. 500 mg" autocomplete="off">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="resultados-forma">Forma farmacéutica (opcional)</label>
+        <input id="resultados-forma" type="text" name="forma_farmaceutica"
+               value="{{ filtros.forma_farmaceutica }}" maxlength="120"
+               placeholder="Ej. tabletas, cápsulas" autocomplete="off">
+    </div>
+    {% else %}
+    <div class="filters__field">
+        <label class="form__label" for="resultados-tipo">Buscar por</label>
+        <select id="resultados-tipo" name="tipo">
+            {% for valor, etiqueta in tipos_busqueda %}
+            <option value="{{ valor }}"{% if filtros.tipo == valor %} selected{% endif %}>{{ etiqueta }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% endif %}
+    <div class="filters__field">
+        <label class="form__label" for="resultados-provincia">Provincia</label>
+        <select id="resultados-provincia"
+                name="provincia"
+                data-filtro-provincia
+                aria-describedby="resultados-territorio-ayuda">
+            <option value="">Todas las provincias</option>
+            {% for provincia in provincias %}
+            <option value="{{ provincia.pk }}"{% if filtros.provincia_id == provincia.pk %} selected{% endif %}>{{ provincia.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="resultados-municipio">Municipio</label>
+        <select id="resultados-municipio"
+                name="municipio"
+                data-filtro-municipio
+                data-endpoint-municipios="{% url 'municipios_publicos_por_provincia' %}"
+                {% if not filtros.provincia_id %}disabled{% endif %}>
+            <option value="">{% if filtros.provincia_id %}Todos los municipios{% else %}Selecciona una provincia{% endif %}</option>
+            {% for municipio in municipios %}
+            <option value="{{ municipio.pk }}"{% if filtros.municipio_id == municipio.pk %} selected{% endif %}>{{ municipio.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="resultados-existencias">Estado de existencias</label>
+        <select id="resultados-existencias" name="existencias">
+            <option value="">Todos los estados</option>
+            {% for valor, etiqueta in estados_existencias %}
+            <option value="{{ valor }}"{% if filtros.existencias == valor %} selected{% endif %}>{{ etiqueta }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% if buscador_v2 %}
+    <div class="filters__field filters__field--checkbox">
+        <label class="form__checkbox">
+            <input type="checkbox" name="incluir_parciales"
+                   {% if filtros.incluir_parciales %}checked{% endif %}>
+            <span>Incluir coincidencias parciales de concentración</span>
+        </label>
+    </div>
+    {% endif %}
+    <div class="filters__actions">
+        <button class="button" type="submit">Aplicar filtros</button>
+        <a class="button button--ghost" href="{% url 'buscar_medicamentos' %}">Limpiar</a>
+    </div>
+
+    <div class="filters__territorio" aria-live="polite">
+        <div class="search-form__cargando" hidden>
+            <span class="visually-hidden">Cargando municipios</span>
+        </div>
+        <div class="search-form__error" hidden role="alert">
+            No se pudieron cargar los municipios. Vuelve a intentarlo en unos segundos.
+        </div>
+    </div>
+
+    <p class="form__help filters__help" id="resultados-territorio-ayuda">
+        Elige una provincia y selecciona su municipio si lo necesitas.
+    </p>
+</form>
+
+{% if errores %}
+<div class="form__alert" role="alert">
+    <p><strong>Revisa los filtros:</strong></p>
+    <ul>
+        {% for error in errores %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+    <p><a href="{% url 'buscar_medicamentos' %}">Empezar una búsqueda nueva</a></p>
+</div>
+{% else %}
+{% if avisos %}
+<div class="notice notice--aviso" role="status">
+    <ul>
+        {% for aviso in avisos %}<li>{{ aviso }}</li>{% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if consulta_vacia %}
+<div class="empty-state empty-state--consulta-vacia" role="status">
+    <h2>Escribe lo que buscas</h2>
+    <p>Puedes buscar por el nombre que conoces —comercial o genérico—, por
+    principio activo o solo con el término que recuerdes. La concentración,
+    la forma farmacéutica y el lugar son filtros opcionales.</p>
+</div>
+{% else %}
+<p class="results-summary" role="status" aria-live="polite">
+    {% if total %}
+        {{ total }} medicamento{{ total|pluralize }} encontrado{{ total|pluralize }} en {{ ambito }}.
+    {% else %}
+        Ningún medicamento coincide con la búsqueda en {{ ambito }}.
+    {% endif %}
+</p>
+
+{% if excluidos_por_filtros %}
+<p class="results-excluidos" role="status">
+    {{ excluidos_por_filtros }} medicamento{{ excluidos_por_filtros|pluralize }} quedó{{ excluidos_por_filtros|pluralize }} fuera por no cumplir los filtros aplicados.
+</p>
+{% endif %}
+
+{% if resultados %}
+<section class="search-results" aria-label="Medicamentos encontrados">
+    {% for tarjeta in resultados %}
+    <article class="medicine-card">
+        <div class="medicine-card__header">
+            <h2 class="medicine-card__title">
+                <a href="{% url 'detalle_medicamento' tarjeta.medicamento.id %}{% if consulta_qs %}?{{ consulta_qs }}{% endif %}">{{ tarjeta.medicamento.nombre }}</a>
+            </h2>
+        </div>
+
+        {% if tarjeta.item %}
+        <p class="coincidencia coincidencia--{{ tarjeta.coincidencia.clase }}">
+            <strong>{{ tarjeta.coincidencia.etiqueta }}</strong>
+        </p>
+        {% if tarjeta.motivo %}
+        <p class="coincidencia__motivo">{{ tarjeta.motivo }}</p>
+        {% endif %}
+        {% if tarjeta.etiquetas_texto %}
+        <ul class="coincidencia__etiquetas" aria-label="Detalles de la coincidencia">
+            {% for texto in tarjeta.etiquetas_texto %}
+            <li>{{ texto }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endif %}
+
+        <dl class="medicine-card__meta">
+            <div>
+                <dt>Concentración</dt>
+                <dd>{{ tarjeta.medicamento.concentracion|default:"No especificada" }}</dd>
+            </div>
+            <div>
+                <dt>Forma farmacéutica</dt>
+                <dd>{{ tarjeta.medicamento.forma_farmaceutica|default:"No especificada" }}</dd>
+            </div>
+            {% if tarjeta.medicamento.presentacion_comercial %}
+            <div>
+                <dt>Presentación comercial</dt>
+                <dd>{{ tarjeta.medicamento.presentacion_comercial }}</dd>
+            </div>
+            {% endif %}
+            {% if tarjeta.medicamento.contenido_envase %}
+            <div>
+                <dt>Contenido del envase</dt>
+                <dd>{{ tarjeta.medicamento.contenido_envase }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+
+        <p class="medicine-card__principles">
+            <span class="medicine-card__label">Principios activos</span>
+            {{ tarjeta.medicamento.principios|join:" + " }}
+        </p>
+
+        <div class="stock stock--{{ tarjeta.estado.clase }}">
+            <p class="stock__label">
+                <span class="stock-dot" aria-hidden="true"></span>
+                {{ tarjeta.estado.etiqueta }}
+            </p>
+            <p class="stock__description">{{ tarjeta.estado.descripcion }}</p>
+            {% if tarjeta.farmacias_reportadas %}
+            <p class="stock__meta">
+                {{ tarjeta.farmacias_reportadas }} farmacia{{ tarjeta.farmacias_reportadas|pluralize }} con registro
+                {% if tarjeta.farmacias_con_existencias %}
+                    · {{ tarjeta.farmacias_con_existencias }} con existencias reportadas
+                {% endif %}
+            </p>
+            {% endif %}
+            {% if tarjeta.ultima_actualizacion %}
+            <p class="stock__date">
+                Última actualización: {{ tarjeta.ultima_actualizacion|date:"d/m/Y H:i" }}
+            </p>
+            {% endif %}
+        </div>
+
+        <a class="medicine-card__link"
+           href="{% url 'detalle_medicamento' tarjeta.medicamento.id %}{% if consulta_qs %}?{{ consulta_qs }}{% endif %}">
+            Ver ficha y farmacias <span aria-hidden="true">→</span>
+        </a>
+    </article>
+    {% endfor %}
+</section>
+
+{% if not hay_inventarios %}
+<div class="notice notice--warning" role="status">
+    Ninguno de los medicamentos de esta búsqueda tiene inventarios registrados en
+    <strong>{{ ambito }}</strong>. Esto es distinto de que las existencias
+    reportadas sean cero: simplemente no hay información de inventario en ese
+    ámbito.
+</div>
+{% endif %}
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Paginación de resultados">
+    {% if page_obj.has_previous %}
+    <a class="button button--ghost button--small"
+       href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Anterior</a>
+    {% endif %}
+    <span class="pagination__status">
+        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        · {{ total }} resultado{{ total|pluralize }}
+    </span>
+    {% if page_obj.has_next %}
+    <a class="button button--ghost button--small"
+       href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente →</a>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<div class="empty-state" role="status">
+    <h2>No encontramos medicamentos</h2>
+    {% if filtros.q %}
+    <p>
+        No hay resultados para «<strong>{{ filtros.q }}</strong>» con los filtros
+        seleccionados en {{ ambito }}. Revisa la ortografía o prueba con otra
+        palabra.
+    </p>
+    {% else %}
+    <p>No hay medicamentos activos que coincidan con los filtros seleccionados.</p>
+    {% endif %}
+    <div class="empty-state__actions">
+        <a class="button" href="{% url 'buscar_medicamentos' %}">Ver todo el catálogo</a>
+        <a class="button button--ghost" href="{% url 'home' %}">Volver al inicio</a>
+    </div>
+</div>
+{% endif %}
+{% endif %}
+{% endif %}
+{% endblock %}

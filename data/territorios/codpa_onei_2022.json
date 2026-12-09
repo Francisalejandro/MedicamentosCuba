@@ -1,0 +1,977 @@
+{
+  "nombre": "Catálogo territorial oficial de Cuba (CoDPA)",
+  "fuente": {
+    "primaria": "ONEI — Resolución 129 de 25 de octubre de 2010, anexo CoDPA",
+    "url": "https://www.onei.gob.cu/sites/default/files/servicios/2022-02/Resoluci%C3%B3n%20129.pdf",
+    "contraste": "ONEI — Codificador de provincias y municipios de la República de Cuba",
+    "presentacion": "ONEI — Automatización de Estadísticas Económicas, CEPAL, octubre de 2022",
+    "url_presentacion": "https://www.cepal.org/sites/default/files/presentations/cuba-automatizacion-estadisticas-economicas.pdf",
+    "normativa_complementaria": "Ley 110 de 2010 (modifica la Ley 1304 de 1976)",
+    "referencia": "Resolución 129/2010 ONEI",
+    "version": "ONEI 2010, cotejada con la presentación de octubre de 2022",
+    "fecha_referencia": "2022-10"
+  },
+  "fecha_referencia": "2022-10",
+  "version": "ONEI 2010, cotejada con la presentación de octubre de 2022",
+  "esperado": {
+    "divisiones_primer_nivel": 16,
+    "provincias_ordinarias": 15,
+    "municipios_totales": 168,
+    "municipios_provinciales": 167,
+    "municipios_especiales": 1
+  },
+  "provincias": [
+    {
+      "codigo": "21",
+      "nombre": "Pinar del Río",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2101",
+          "nombre": "Sandino",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2102",
+          "nombre": "Mantua",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2103",
+          "nombre": "Minas de Matahambre",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2104",
+          "nombre": "Viñales",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2105",
+          "nombre": "La Palma",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2106",
+          "nombre": "Los Palacios",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2107",
+          "nombre": "Consolación del Sur",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2108",
+          "nombre": "Pinar del Río",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2109",
+          "nombre": "San Luis",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2110",
+          "nombre": "San Juan y Martínez",
+          "provincia": "21"
+        },
+        {
+          "codigo": "2111",
+          "nombre": "Guane",
+          "provincia": "21"
+        }
+      ]
+    },
+    {
+      "codigo": "22",
+      "nombre": "Artemisa",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2201",
+          "nombre": "Bahía Honda",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2202",
+          "nombre": "Mariel",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2203",
+          "nombre": "Guanajay",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2204",
+          "nombre": "Caimito",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2205",
+          "nombre": "Bauta",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2206",
+          "nombre": "San Antonio de los Baños",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2207",
+          "nombre": "Güira de Melena",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2208",
+          "nombre": "Alquízar",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2209",
+          "nombre": "Artemisa",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2210",
+          "nombre": "Candelaria",
+          "provincia": "22"
+        },
+        {
+          "codigo": "2211",
+          "nombre": "San Cristóbal",
+          "provincia": "22"
+        }
+      ]
+    },
+    {
+      "codigo": "23",
+      "nombre": "La Habana",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2301",
+          "nombre": "Playa",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2302",
+          "nombre": "Plaza de la Revolución",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2303",
+          "nombre": "Centro Habana",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2304",
+          "nombre": "La Habana Vieja",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2305",
+          "nombre": "Regla",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2306",
+          "nombre": "La Habana del Este",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2307",
+          "nombre": "Guanabacoa",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2308",
+          "nombre": "San Miguel del Padrón",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2309",
+          "nombre": "Diez de Octubre",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2310",
+          "nombre": "Cerro",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2311",
+          "nombre": "Marianao",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2312",
+          "nombre": "La Lisa",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2313",
+          "nombre": "Boyeros",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2314",
+          "nombre": "Arroyo Naranjo",
+          "provincia": "23"
+        },
+        {
+          "codigo": "2315",
+          "nombre": "Cotorro",
+          "provincia": "23"
+        }
+      ]
+    },
+    {
+      "codigo": "24",
+      "nombre": "Mayabeque",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2401",
+          "nombre": "Bejucal",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2402",
+          "nombre": "San José de las Lajas",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2403",
+          "nombre": "Jaruco",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2404",
+          "nombre": "Santa Cruz del Norte",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2405",
+          "nombre": "Madruga",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2406",
+          "nombre": "Nueva Paz",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2407",
+          "nombre": "San Nicolás",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2408",
+          "nombre": "Güines",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2409",
+          "nombre": "Melena del Sur",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2410",
+          "nombre": "Batabanó",
+          "provincia": "24"
+        },
+        {
+          "codigo": "2411",
+          "nombre": "Quivicán",
+          "provincia": "24"
+        }
+      ]
+    },
+    {
+      "codigo": "25",
+      "nombre": "Matanzas",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2501",
+          "nombre": "Matanzas",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2502",
+          "nombre": "Cárdenas",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2503",
+          "nombre": "Martí",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2504",
+          "nombre": "Colón",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2505",
+          "nombre": "Perico",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2506",
+          "nombre": "Jovellanos",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2507",
+          "nombre": "Pedro Betancourt",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2508",
+          "nombre": "Limonar",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2509",
+          "nombre": "Unión de Reyes",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2510",
+          "nombre": "Ciénaga de Zapata",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2511",
+          "nombre": "Jagüey Grande",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2512",
+          "nombre": "Calimete",
+          "provincia": "25"
+        },
+        {
+          "codigo": "2513",
+          "nombre": "Los Arabos",
+          "provincia": "25"
+        }
+      ]
+    },
+    {
+      "codigo": "26",
+      "nombre": "Villa Clara",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2601",
+          "nombre": "Corralillo",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2602",
+          "nombre": "Quemado de Güines",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2603",
+          "nombre": "Sagua la Grande",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2604",
+          "nombre": "Encrucijada",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2605",
+          "nombre": "Camajuaní",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2606",
+          "nombre": "Caibarién",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2607",
+          "nombre": "Remedios",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2608",
+          "nombre": "Placetas",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2609",
+          "nombre": "Santa Clara",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2610",
+          "nombre": "Cifuentes",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2611",
+          "nombre": "Santo Domingo",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2612",
+          "nombre": "Ranchuelo",
+          "provincia": "26"
+        },
+        {
+          "codigo": "2613",
+          "nombre": "Manicaragua",
+          "provincia": "26"
+        }
+      ]
+    },
+    {
+      "codigo": "27",
+      "nombre": "Cienfuegos",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2701",
+          "nombre": "Aguada de Pasajeros",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2702",
+          "nombre": "Rodas",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2703",
+          "nombre": "Palmira",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2704",
+          "nombre": "Lajas",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2705",
+          "nombre": "Cruces",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2706",
+          "nombre": "Cumanayagua",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2707",
+          "nombre": "Cienfuegos",
+          "provincia": "27"
+        },
+        {
+          "codigo": "2708",
+          "nombre": "Abreus",
+          "provincia": "27"
+        }
+      ]
+    },
+    {
+      "codigo": "28",
+      "nombre": "Sancti Spíritus",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2801",
+          "nombre": "Yaguajay",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2802",
+          "nombre": "Jatibonico",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2803",
+          "nombre": "Taguasco",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2804",
+          "nombre": "Cabaiguán",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2805",
+          "nombre": "Fomento",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2806",
+          "nombre": "Trinidad",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2807",
+          "nombre": "Sancti Spíritus",
+          "provincia": "28"
+        },
+        {
+          "codigo": "2808",
+          "nombre": "La Sierpe",
+          "provincia": "28"
+        }
+      ]
+    },
+    {
+      "codigo": "29",
+      "nombre": "Ciego de Ávila",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "2901",
+          "nombre": "Chambas",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2902",
+          "nombre": "Morón",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2903",
+          "nombre": "Bolivia",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2904",
+          "nombre": "Primero de Enero",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2905",
+          "nombre": "Ciro Redondo",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2906",
+          "nombre": "Florencia",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2907",
+          "nombre": "Majagua",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2908",
+          "nombre": "Ciego de Ávila",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2909",
+          "nombre": "Venezuela",
+          "provincia": "29"
+        },
+        {
+          "codigo": "2910",
+          "nombre": "Baraguá",
+          "provincia": "29"
+        }
+      ]
+    },
+    {
+      "codigo": "30",
+      "nombre": "Camagüey",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "3001",
+          "nombre": "Carlos Manuel de Céspedes",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3002",
+          "nombre": "Esmeralda",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3003",
+          "nombre": "Sierra de Cubitas",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3004",
+          "nombre": "Minas",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3005",
+          "nombre": "Nuevitas",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3006",
+          "nombre": "Guáimaro",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3007",
+          "nombre": "Sibanicú",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3008",
+          "nombre": "Camagüey",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3009",
+          "nombre": "Florida",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3010",
+          "nombre": "Vertientes",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3011",
+          "nombre": "Jimaguayú",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3012",
+          "nombre": "Najasa",
+          "provincia": "30"
+        },
+        {
+          "codigo": "3013",
+          "nombre": "Santa Cruz del Sur",
+          "provincia": "30"
+        }
+      ]
+    },
+    {
+      "codigo": "31",
+      "nombre": "Las Tunas",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "3101",
+          "nombre": "Manatí",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3102",
+          "nombre": "Puerto Padre",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3103",
+          "nombre": "Jesús Menéndez",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3104",
+          "nombre": "Majibacoa",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3105",
+          "nombre": "Las Tunas",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3106",
+          "nombre": "Jobabo",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3107",
+          "nombre": "Colombia",
+          "provincia": "31"
+        },
+        {
+          "codigo": "3108",
+          "nombre": "Amancio",
+          "provincia": "31"
+        }
+      ]
+    },
+    {
+      "codigo": "32",
+      "nombre": "Holguín",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "3201",
+          "nombre": "Gibara",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3202",
+          "nombre": "Rafael Freyre",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3203",
+          "nombre": "Banes",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3204",
+          "nombre": "Antilla",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3205",
+          "nombre": "Báguanos",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3206",
+          "nombre": "Holguín",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3207",
+          "nombre": "Calixto García",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3208",
+          "nombre": "Cacocum",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3209",
+          "nombre": "Urbano Noris",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3210",
+          "nombre": "Cueto",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3211",
+          "nombre": "Mayarí",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3212",
+          "nombre": "Frank País",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3213",
+          "nombre": "Sagua de Tánamo",
+          "provincia": "32"
+        },
+        {
+          "codigo": "3214",
+          "nombre": "Moa",
+          "provincia": "32"
+        }
+      ]
+    },
+    {
+      "codigo": "33",
+      "nombre": "Granma",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "3301",
+          "nombre": "Río Cauto",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3302",
+          "nombre": "Cauto Cristo",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3303",
+          "nombre": "Jiguaní",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3304",
+          "nombre": "Bayamo",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3305",
+          "nombre": "Yara",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3306",
+          "nombre": "Manzanillo",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3307",
+          "nombre": "Campechuela",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3308",
+          "nombre": "Media Luna",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3309",
+          "nombre": "Niquero",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3310",
+          "nombre": "Pilón",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3311",
+          "nombre": "Bartolomé Masó",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3312",
+          "nombre": "Buey Arriba",
+          "provincia": "33"
+        },
+        {
+          "codigo": "3313",
+          "nombre": "Guisa",
+          "provincia": "33"
+        }
+      ]
+    },
+    {
+      "codigo": "34",
+      "nombre": "Santiago de Cuba",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "3401",
+          "nombre": "Contramaestre",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3402",
+          "nombre": "Mella",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3403",
+          "nombre": "San Luis",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3404",
+          "nombre": "Segundo Frente",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3405",
+          "nombre": "Songo-La Maya",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3406",
+          "nombre": "Santiago de Cuba",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3407",
+          "nombre": "Palma Soriano",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3408",
+          "nombre": "Tercer Frente",
+          "provincia": "34"
+        },
+        {
+          "codigo": "3409",
+          "nombre": "Guamá",
+          "provincia": "34"
+        }
+      ]
+    },
+    {
+      "codigo": "35",
+      "nombre": "Guantánamo",
+      "tipo": "provincia",
+      "municipios": [
+        {
+          "codigo": "3501",
+          "nombre": "El Salvador",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3502",
+          "nombre": "Manuel Tames",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3503",
+          "nombre": "Yateras",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3504",
+          "nombre": "Baracoa",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3505",
+          "nombre": "Maisí",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3506",
+          "nombre": "Imías",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3507",
+          "nombre": "San Antonio del Sur",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3508",
+          "nombre": "Caimanera",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3509",
+          "nombre": "Guantánamo",
+          "provincia": "35"
+        },
+        {
+          "codigo": "3510",
+          "nombre": "Niceto Pérez",
+          "provincia": "35"
+        }
+      ]
+    },
+    {
+      "codigo": "40",
+      "nombre": "Isla de la Juventud",
+      "tipo": "municipio_especial",
+      "municipios": [
+        {
+          "codigo": "4001",
+          "nombre": "Isla de la Juventud",
+          "provincia": "40"
+        }
+      ]
+    }
+  ]
+}

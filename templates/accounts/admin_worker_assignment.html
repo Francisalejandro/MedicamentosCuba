@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Asignación de {{ trabajador.username }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Asignaciones</p>
+    <h1>Asignación de {{ trabajador.get_full_name|default:trabajador.username }}</h1>
+    <p class="panel__lead">
+        {% if asignacion_activa %}
+            El trabajador tiene una asignación activa. Al elegir otra farmacia
+            se cerrará la actual y se conservará en el historial.
+        {% else %}
+            El trabajador no tiene una asignación activa. La farmacia elegida
+            será su destino inicial.
+        {% endif %}
+    </p>
+</header>
+
+<div class="toolbar">
+    <a class="button button--ghost" href="{% url 'admin_user_detail' trabajador.pk %}">
+        <span aria-hidden="true">←</span> Volver a la ficha
+    </a>
+</div>
+
+{% if asignacion_activa %}
+    <div class="assignment">
+        <div>
+            <p class="assignment__label">Asignación vigente</p>
+            <p class="assignment__name">{{ asignacion_activa.farmacia.nombre }}</p>
+            <p class="assignment__meta">
+                {{ asignacion_activa.farmacia.codigo }} ·
+                {{ asignacion_activa.farmacia.municipio.nombre }},
+                {{ asignacion_activa.farmacia.municipio.provincia.nombre }}
+            </p>
+            <p class="assignment__since">
+                Desde el {{ asignacion_activa.fecha_inicio|date:"d/m/Y" }}
+            </p>
+        </div>
+    </div>
+{% endif %}
+
+<section class="detail-card">
+    <h2>{% if asignacion_activa %}Transferir a otra farmacia{% else %}Asignar farmacia{% endif %}</h2>
+
+    <form class="form" method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form__alert" role="alert">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            {% if field.is_hidden %}
+                {{ field }}
+            {% else %}
+                {% include "accounts/_field.html" with field=field %}
+            {% endif %}
+        {% endfor %}
+
+        <button class="button" type="submit">
+            {% if asignacion_activa %}Transferir trabajador{% else %}Asignar trabajador{% endif %}
+        </button>
+    </form>
+</section>
+
+<section class="detail-card">
+    <h2>Historial de asignaciones</h2>
+    {% if historial %}
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Farmacia</th>
+                        <th scope="col">Desde</th>
+                        <th scope="col">Hasta</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for asignacion in historial %}
+                        <tr>
+                            <td data-label="Farmacia">
+                                {{ asignacion.farmacia.nombre }}
+                                <span class="table__meta">{{ asignacion.farmacia.codigo }}</span>
+                            </td>
+                            <td data-label="Desde">{{ asignacion.fecha_inicio|date:"d/m/Y" }}</td>
+                            <td data-label="Hasta">
+                                {% if asignacion.fecha_fin %}
+                                    {{ asignacion.fecha_fin|date:"d/m/Y" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td data-label="Estado">
+                                {% if asignacion.activa %}
+                                    <span class="badge badge--success">Activa</span>
+                                {% else %}
+                                    <span class="badge badge--muted">Cerrada</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="detail-note">Todavía no hay asignaciones registradas.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card auth__card--wide">
+        <p class="eyebrow">Administración · Catálogo</p>
+        <h1>{{ titulo }}</h1>
+        <p class="auth__subtitle">{{ subtitulo }}</p>
+
+        <form class="form" method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form__alert" role="alert">
+                    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+            {% endif %}
+            {% for field in form %}
+                {% include "accounts/_field.html" with field=field %}
+            {% endfor %}
+            <div class="toolbar toolbar--stack">
+                <button class="button" type="submit">{{ boton }}</button>
+                <a class="button button--ghost" href="{{ cancel_url }}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+(function () {
+    function ocultar(elemento, oculto) {
+        const contenedor = elemento.closest(".form__field");
+        if (contenedor) {
+            contenedor.hidden = oculto;
+        }
+    }
+
+    function actualizarCampos() {
+        const buscador = document.querySelector("[data-principio-buscar]");
+        const selectorPrincipios = document.querySelector("[data-principios-activos]");
+        if (buscador && selectorPrincipios) {
+            const texto = buscador.value.trim().toLowerCase();
+            selectorPrincipios.querySelectorAll("option").forEach(function (opcion) {
+                opcion.hidden = texto !== "" && opcion.textContent.toLowerCase().indexOf(texto) === -1;
+            });
+        }
+
+        const presentacion = document.getElementById("id_presentacion_opcion");
+        const presentacionOtra = document.querySelector('[data-dynamic="presentacion-otra"]');
+        if (presentacion && presentacionOtra) {
+            const visible = presentacion.value === "otra";
+            ocultar(presentacionOtra, !visible);
+            presentacionOtra.required = visible;
+        }
+
+        const modo = document.getElementById("id_concentracion_modo");
+        if (!modo) {
+            return;
+        }
+        const simple = modo.value === "simple";
+
+        document.querySelectorAll('[data-dynamic="concentracion-simple"]').forEach(function (campo) {
+            ocultar(campo, !simple);
+            campo.required = simple && campo.name !== "unidad_otra";
+        });
+        document.querySelectorAll('[data-dynamic="concentracion-completa"]').forEach(function (campo) {
+            ocultar(campo, simple);
+            campo.required = !simple;
+        });
+
+        const unidad = document.getElementById("id_unidad_opcion");
+        const unidadOtra = document.querySelector('[data-dynamic-unit="unidad-otra"]');
+        if (unidad && unidadOtra) {
+            const visible = simple && unidad.value === "otra";
+            ocultar(unidadOtra, !visible);
+            unidadOtra.required = visible;
+        }
+    }
+
+    const urlMunicipios = "{% url 'municipios_por_provincia' %}";
+
+    function avisoMunicipios(municipio, mensaje) {
+        let aviso = document.querySelector("[data-municipio-aviso]");
+        if (!aviso) {
+            aviso = document.createElement("p");
+            aviso.className = "form__error";
+            aviso.setAttribute("role", "alert");
+            aviso.setAttribute("data-municipio-aviso", "");
+            municipio.parentNode.appendChild(aviso);
+        }
+        aviso.textContent = mensaje;
+    }
+
+    function vaciarMunicipios(municipio) {
+        municipio.innerHTML = "";
+        const opcion = document.createElement("option");
+        opcion.value = "";
+        opcion.textContent = "Seleccione un municipio";
+        municipio.appendChild(opcion);
+        municipio.value = "";
+    }
+
+    function cargarMunicipios() {
+        const provincia = document.querySelector("[data-provincia-select]");
+        const municipio = document.querySelector("[data-municipio-select]");
+        if (!provincia || !municipio) {
+            return;
+        }
+        const idProvincia = provincia.value;
+        if (!idProvincia) {
+            vaciarMunicipios(municipio);
+            municipio.disabled = true;
+            avisoMunicipios(
+                municipio,
+                "Seleccione una provincia para ver sus municipios."
+            );
+            return;
+        }
+
+        municipio.disabled = true;
+        fetch(urlMunicipios + "?provincia=" + encodeURIComponent(idProvincia), {
+            headers: { "X-Requested-With": "XMLHttpRequest" }
+        })
+            .then(function (respuesta) {
+                if (!respuesta.ok) {
+                    throw new Error("Respuesta incorrecta del servidor");
+                }
+                return respuesta.json();
+            })
+            .then(function (datos) {
+                vaciarMunicipios(municipio);
+                (datos.municipios || []).forEach(function (item) {
+                    const opcion = document.createElement("option");
+                    opcion.value = String(item.id);
+                    opcion.textContent = item.nombre;
+                    municipio.appendChild(opcion);
+                });
+                municipio.disabled = false;
+                const aviso = document.querySelector("[data-municipio-aviso]");
+                if (aviso) {
+                    aviso.textContent = "";
+                }
+            })
+            .catch(function () {
+                vaciarMunicipios(municipio);
+                municipio.disabled = true;
+                avisoMunicipios(
+                    municipio,
+                    "No se pudieron cargar los municipios. Intente de nuevo."
+                );
+            });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const provincia = document.querySelector("[data-provincia-select]");
+        const municipio = document.querySelector("[data-municipio-select]");
+        if (provincia && municipio && !provincia.value) {
+            municipio.disabled = true;
+        }
+    });
+    document.addEventListener("change", function (evento) {
+        if (
+            evento.target &&
+            evento.target.hasAttribute("data-provincia-select")
+        ) {
+            cargarMunicipios();
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", actualizarCampos);
+    document.addEventListener("change", function (evento) {
+        if (!evento.target) {
+            return;
+        }
+        const identificadores = [
+            "id_presentacion_opcion",
+            "id_concentracion_modo",
+            "id_unidad_opcion",
+        ];
+        if (identificadores.indexOf(evento.target.id) !== -1) {
+            actualizarCampos();
+        }
+    });
+    document.addEventListener("input", function (evento) {
+        if (evento.target && evento.target.hasAttribute("data-principio-buscar")) {
+            actualizarCampos();
+        }
+    });
+})();
+</script>
+{% endblock %}

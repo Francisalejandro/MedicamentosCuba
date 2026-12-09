@@ -1,0 +1,119 @@
+{% comment %}
+Formulario público de búsqueda compartido por la portada y los resultados.
+Todos los parámetros viajan por GET para que el enlace sea compartible.
+{% endcomment %}
+<form class="search-form" method="get" action="{% url 'buscar_medicamentos' %}" role="search">
+    <div class="search-form__main">
+        <label class="search-form__label" for="busqueda-q">Medicamento o principio activo</label>
+        <div class="search-form__row">
+            <span class="search-form__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                    <path d="m15.2 15.2 4.3 4.3"></path>
+                </svg>
+            </span>
+            <input class="search-form__input"
+                   id="busqueda-q"
+                   type="search"
+                   name="q"
+                   value="{{ filtros.q }}"
+                   maxlength="120"
+                   placeholder="Ej. acetazolamida o ácido fólico"
+                   autocomplete="off"
+                   aria-describedby="busqueda-ayuda">
+            <button class="button search-form__submit" type="submit">Buscar</button>
+        </div>
+        <p class="search-form__hint" id="busqueda-ayuda">
+            No hace falta escribir tildes ni respetar mayúsculas.
+            {% if buscador_v2 %}Puedes escribir solo el nombre que conoces;
+            los filtros adicionales son opcionales.{% endif %}
+        </p>
+    </div>
+
+    <div class="search-form__options">
+        {% if buscador_v2 %}
+        <div class="form__field">
+            <label class="form__label" for="busqueda-concentracion">Concentración (opcional)</label>
+            <input class="form__input" id="busqueda-concentracion" type="text" name="concentracion"
+                   value="{{ filtros.concentracion }}" maxlength="120"
+                   placeholder="Ej. 500 mg" autocomplete="off">
+        </div>
+        <div class="form__field">
+            <label class="form__label" for="busqueda-forma">Forma farmacéutica (opcional)</label>
+            <input class="form__input" id="busqueda-forma" type="text" name="forma_farmaceutica"
+                   value="{{ filtros.forma_farmaceutica }}" maxlength="120"
+                   placeholder="Ej. tabletas, cápsulas" autocomplete="off">
+        </div>
+        {% else %}
+        <div class="form__field">
+            <label class="form__label" for="busqueda-tipo">Buscar por</label>
+            <select id="busqueda-tipo" name="tipo">
+                {% for valor, etiqueta in tipos_busqueda %}
+                <option value="{{ valor }}"{% if filtros.tipo == valor %} selected{% endif %}>{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="form__field">
+            <label class="form__label" for="busqueda-provincia">Provincia</label>
+            <select id="busqueda-provincia"
+                    name="provincia"
+                    data-filtro-provincia>
+                <option value="">Todas las provincias</option>
+                {% for provincia in provincias %}
+                <option value="{{ provincia.pk }}"{% if filtros.provincia_id == provincia.pk %} selected{% endif %}>{{ provincia.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form__field">
+            <label class="form__label" for="busqueda-municipio">Municipio</label>
+            <select id="busqueda-municipio"
+                    name="municipio"
+                    data-filtro-municipio
+                    data-endpoint-municipios="{% url 'municipios_publicos_por_provincia' %}"
+                    {% if not filtros.provincia_id %}disabled{% endif %}>
+                <option value="">{% if filtros.provincia_id %}Todos los municipios{% else %}Selecciona una provincia{% endif %}</option>
+                {% for municipio in municipios %}
+                <option value="{{ municipio.pk }}"{% if filtros.municipio_id == municipio.pk %} selected{% endif %}>{{ municipio.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form__field">
+            <label class="form__label" for="busqueda-existencias">Estado de existencias</label>
+            <select id="busqueda-existencias" name="existencias">
+                <option value="">Todos los estados</option>
+                {% for valor, etiqueta in estados_existencias %}
+                <option value="{{ valor }}"{% if filtros.existencias == valor %} selected{% endif %}>{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if buscador_v2 %}
+        <div class="form__field form__field--checkbox">
+            <label class="form__checkbox">
+                <input type="checkbox" name="incluir_parciales"
+                       {% if filtros.incluir_parciales %}checked{% endif %}>
+                <span>Incluir coincidencias parciales de concentración</span>
+            </label>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="search-form__actions">
+        <button class="button" type="submit">Buscar medicamentos</button>
+        <a class="button button--ghost" href="{% url 'buscar_medicamentos' %}">Limpiar filtros</a>
+    </div>
+
+    <div class="search-form__territorio" aria-live="polite">
+        <div class="search-form__cargando" hidden>
+            <span class="visually-hidden">Cargando municipios</span>
+        </div>
+        <div class="search-form__error" hidden role="alert">
+            No se pudieron cargar los municipios. Vuelve a intentarlo en unos segundos.
+        </div>
+    </div>
+</form>

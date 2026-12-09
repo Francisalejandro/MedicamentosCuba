@@ -1,0 +1,125 @@
+{% if user.is_platform_admin %}
+    <p class="app-nav__title">Administración</p>
+    <ul class="app-nav__list">
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'admin_dashboard' %} is-active{% endif %}"
+               href="{% url 'admin_dashboard' %}">
+                {% include "dashboards/_icon.html" with icon="layout-dashboard" %}
+                <span>Panel principal</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'admin_user_list' %} is-active{% endif %}"
+               href="{% url 'admin_user_list' %}">
+                {% include "dashboards/_icon.html" with icon="users" %}
+                <span>Usuarios y cuentas</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'farmacia_list' %} is-active{% endif %}"
+               href="{% url 'farmacia_list' %}">
+                {% include "dashboards/_icon.html" with icon="hospital" %}
+                <span>Farmacias</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'medicamento_list' %} is-active{% endif %}"
+               href="{% url 'medicamento_list' %}">
+                {% include "dashboards/_icon.html" with icon="pill" %}
+                <span>Medicamentos</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'principioactivo_list' %} is-active{% endif %}"
+               href="{% url 'principioactivo_list' %}">
+                {% include "dashboards/_icon.html" with icon="flask-conical" %}
+                <span>Principios activos</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'solicitud_list' %} is-active{% endif %}"
+               href="{% url 'solicitud_list' %}">
+                {% include "dashboards/_icon.html" with icon="clipboard-list" %}
+                <span>Solicitudes</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'audit_list' %} is-active{% endif %}"
+               href="{% url 'audit_list' %}">
+                {% include "dashboards/_icon.html" with icon="file-clock" %}
+                <span>Auditoría</span>
+            </a>
+        </li>
+        <li>
+            <span class="app-nav__link app-nav__link--provisional" aria-disabled="true">
+                {% include "dashboards/_icon.html" with icon="boxes" %}
+                <span>Inventario</span>
+                <span class="app-nav__tag">Pronto</span>
+            </span>
+        </li>
+    </ul>
+{% elif user.is_pharmacy_worker %}
+    <p class="app-nav__title">Mi farmacia</p>
+    <ul class="app-nav__list">
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'pharmacy_dashboard' %} is-active{% endif %}"
+               href="{% url 'pharmacy_dashboard' %}">
+                {% include "dashboards/_icon.html" with icon="layout-dashboard" %}
+                <span>Panel principal</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'inventario_list' or request.resolver_match.url_name == 'inventario_detail' or request.resolver_match.url_name == 'inventario_entrada' or request.resolver_match.url_name == 'inventario_salida' or request.resolver_match.url_name == 'inventario_correccion' %} is-active{% endif %}"
+               href="{% url 'inventario_list' %}">
+                {% include "dashboards/_icon.html" with icon="boxes" %}
+                <span>Existencias</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'inventario_create' %} is-active{% endif %}"
+               href="{% url 'inventario_create' %}">
+                {% include "dashboards/_icon.html" with icon="boxes" %}
+                <span>Registrar existencias</span>
+            </a>
+        </li>
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'movimiento_list' %} is-active{% endif %}"
+               href="{% url 'movimiento_list' %}">
+                {% include "dashboards/_icon.html" with icon="arrow-left-right" %}
+                <span>Movimientos</span>
+            </a>
+        </li>
+    </ul>
+{% else %}
+    <p class="app-nav__title">Mi espacio</p>
+    <ul class="app-nav__list">
+        <li>
+            <a class="app-nav__link{% if request.resolver_match.url_name == 'citizen_dashboard' %} is-active{% endif %}"
+               href="{% url 'citizen_dashboard' %}">
+                {% include "dashboards/_icon.html" with icon="layout-dashboard" %}
+                <span>Panel principal</span>
+            </a>
+        </li>
+        <li>
+            <span class="app-nav__link app-nav__link--provisional" aria-disabled="true">
+                {% include "dashboards/_icon.html" with icon="pill" %}
+                <span>Medicamentos</span>
+                <span class="app-nav__tag">Pronto</span>
+            </span>
+        </li>
+        <li>
+            <span class="app-nav__link app-nav__link--provisional" aria-disabled="true">
+                {% include "dashboards/_icon.html" with icon="hospital" %}
+                <span>Farmacias</span>
+                <span class="app-nav__tag">Pronto</span>
+            </span>
+        </li>
+        <li>
+            <span class="app-nav__link app-nav__link--provisional" aria-disabled="true">
+                {% include "dashboards/_icon.html" with icon="user-round" %}
+                <span>Mi cuenta</span>
+                <span class="app-nav__tag">Pronto</span>
+            </span>
+        </li>
+    </ul>
+{% endif %}

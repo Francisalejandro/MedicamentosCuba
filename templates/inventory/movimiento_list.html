@@ -1,0 +1,134 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Historial de movimientos · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área del trabajador de farmacia{% endblock %}
+
+{% block section_label %}Historial de movimientos{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Mi farmacia · Consulta</p>
+    <h1>Historial de movimientos</h1>
+    <p class="app-welcome__lead">
+        Consulta los cambios de existencias registrados en {{ farmacia.nombre }}.
+        El historial es de solo lectura y se muestra del más reciente al más
+        antiguo.
+    </p>
+</header>
+
+<nav class="toolbar" aria-label="Navegación de inventario">
+    <a class="button button--ghost" href="{% url 'inventario_list' %}">
+        Ver existencias
+    </a>
+    <a class="button button--ghost" href="{% url 'pharmacy_dashboard' %}">
+        <span aria-hidden="true">←</span> Volver al panel
+    </a>
+</nav>
+
+<form class="filters" method="get" action="{% url 'movimiento_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-tipo">Tipo de movimiento</label>
+        <select id="filtro-tipo" name="tipo">
+            <option value="">Todos</option>
+            {% for valor, etiqueta in tipos %}
+                <option value="{{ valor }}"{% if filtros.tipo == valor %} selected{% endif %}>
+                    {{ etiqueta }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-medicamento">Medicamento</label>
+        <select id="filtro-medicamento" name="medicamento">
+            <option value="">Todos</option>
+            {% for medicamento in medicamentos %}
+                <option value="{{ medicamento.pk }}"{% if filtros.medicamento == medicamento.pk|stringformat:'s' %} selected{% endif %}>
+                    {{ medicamento.nombre }} · {{ medicamento.concentracion }} · {{ medicamento.presentacion }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'movimiento_list' %}">Limpiar</a>
+    </div>
+</form>
+
+{% if movimientos %}
+    <div class="table-wrap">
+        <table class="table">
+            <caption class="visually-hidden">
+                Movimientos de inventario de {{ farmacia.nombre }}, del más reciente al más antiguo.
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Medicamento</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Cantidad anterior</th>
+                    <th scope="col">Cantidad nueva</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Trabajador responsable</th>
+                    <th scope="col">Observación</th>
+                    <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for movimiento in movimientos %}
+                    <tr>
+                        <td data-label="Medicamento">
+                            <a href="{% url 'inventario_detail' movimiento.inventario_id %}">
+                                {{ movimiento.inventario.medicamento.nombre }}
+                            </a>
+                        </td>
+                        <td data-label="Tipo">
+                            <span class="badge">{{ movimiento.get_tipo_display }}</span>
+                        </td>
+                        <td data-label="Cantidad anterior">{{ movimiento.cantidad_anterior }}</td>
+                        <td data-label="Cantidad nueva">{{ movimiento.cantidad_nueva }}</td>
+                        <td data-label="Fecha">{{ movimiento.fecha|date:"d/m/Y H:i" }}</td>
+                        <td data-label="Trabajador responsable">
+                            {{ movimiento.trabajador.get_full_name|default:movimiento.trabajador.username }}
+                        </td>
+                        <td data-label="Observación">{{ movimiento.observacion|default:"—" }}</td>
+                        <td data-label="Acciones">
+                            <a class="table__action"
+                               href="{% url 'inventario_detail' movimiento.inventario_id %}">
+                                Ver existencias
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Paginación del historial de movimientos">
+            {% if page_obj.has_previous %}
+                <a class="button button--ghost button--small"
+                   href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+                    ← Anterior
+                </a>
+            {% endif %}
+            <span class="pagination__status">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+            </span>
+            {% if page_obj.has_next %}
+                <a class="button button--ghost button--small"
+                   href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+                    Siguiente →
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="notice notice--info" role="status">
+        {% if filtros.tipo or filtros.medicamento %}
+            No se encontraron movimientos con los filtros seleccionados.
+        {% else %}
+            Todavía no hay movimientos registrados en tu farmacia.
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

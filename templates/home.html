@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}MedicamentosCuba · Busca medicamentos y existencias reportadas{% endblock %}
+
+{% block main_class %} site-main--home{% endblock %}
+
+{% block content %}
+<section class="hero hero--intro" aria-labelledby="hero-title">
+    <div class="hero__content">
+        <p class="eyebrow">Consulta ciudadana</p>
+        <h1 id="hero-title">Encuentra tu medicamento y consulta dónde hay existencias reportadas</h1>
+        <p class="hero__lead">
+            Busca por nombre o principio activo y consulta las farmacias activas
+            que tienen inventario registrado, con su cantidad y fecha de
+            actualización.
+        </p>
+
+        {% include "search/_buscador.html" %}
+
+        <p class="search-disclaimer" role="note">
+            La información de existencias es reportada por las farmacias y puede
+            cambiar. <strong>No garantiza la disponibilidad</strong> del
+            medicamento: confirma siempre en la farmacia.
+        </p>
+
+        <div class="hero__actions home-actions">
+            {% if user.is_authenticated %}
+                {% if user.is_platform_admin %}
+                    <a class="button button--ghost" href="{% url 'admin_dashboard' %}">Ir a administración</a>
+                {% elif user.is_pharmacy_worker %}
+                    <a class="button button--ghost" href="{% url 'pharmacy_dashboard' %}">Ir a mi farmacia</a>
+                {% else %}
+                    <a class="button button--ghost" href="{% url 'citizen_dashboard' %}">Ir a mi panel</a>
+                {% endif %}
+            {% else %}
+                <a class="button button--ghost" href="{% url 'register' %}">Crear una cuenta</a>
+                <a class="button button--ghost" href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <aside class="hero__panel hero__panel--sources" aria-labelledby="estados-title">
+        <p class="eyebrow">Cómo leer los resultados</p>
+        <h2 id="estados-title">Tres estados de existencias</h2>
+
+        <ul class="stock-guide">
+            <li class="stock-guide__item stock-guide__item--disponible">
+                <span class="stock-dot" aria-hidden="true"></span>
+                <div>
+                    <h3>Existencias reportadas</h3>
+                    <p>Al menos una farmacia activa registró una cantidad mayor que cero.</p>
+                </div>
+            </li>
+            <li class="stock-guide__item stock-guide__item--agotado">
+                <span class="stock-dot" aria-hidden="true"></span>
+                <div>
+                    <h3>Sin existencias reportadas</h3>
+                    <p>Hay registros de inventario, pero todas las cantidades son cero.</p>
+                </div>
+            </li>
+            <li class="stock-guide__item stock-guide__item--sin-informacion">
+                <span class="stock-dot" aria-hidden="true"></span>
+                <div>
+                    <h3>Sin información de inventario</h3>
+                    <p>No hay inventarios registrados en el ámbito consultado. No significa que la cantidad sea cero.</p>
+                </div>
+            </li>
+        </ul>
+
+        <p class="hero__panel-note">
+            Solo se muestran farmacias activas y datos públicos. Las farmacias
+            suspendidas no aparecen.
+        </p>
+    </aside>
+</section>
+
+<section class="steps steps--inline" aria-labelledby="como-funciona">
+    <div class="steps__heading">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2 id="como-funciona">Tres pasos, sin complicaciones</h2>
+    </div>
+    <ol class="steps__list">
+        <li><span class="steps__number" aria-hidden="true">1</span>Busca por nombre o principio activo.</li>
+        <li><span class="steps__number" aria-hidden="true">2</span>Elige provincia o municipio si lo necesitas.</li>
+        <li><span class="steps__number" aria-hidden="true">3</span>Revisa farmacias, cantidades y fechas.</li>
+    </ol>
+</section>
+{% endblock %}

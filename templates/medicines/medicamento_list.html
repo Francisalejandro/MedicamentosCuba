@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de medicamentos · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Catálogo</p>
+    <h1>Catálogo de medicamentos</h1>
+    <p class="panel__lead">Consulta y mantiene los medicamentos registrados en la plataforma.</p>
+</header>
+
+<div class="toolbar">
+    <a class="button" href="{% url 'medicamento_create' %}"><span aria-hidden="true">+</span> Nuevo medicamento</a>
+    <a class="button button--ghost" href="{% url 'admin_dashboard' %}"><span aria-hidden="true">←</span> Volver al panel</a>
+</div>
+
+<form class="filters" method="get" action="{% url 'medicamento_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-q">Buscar</label>
+        <input id="filtro-q" type="search" name="q" value="{{ filtros.q }}" placeholder="Nombre, principio activo o presentación">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-principio">Principio activo</label>
+        <input id="filtro-principio" type="search" name="principio" value="{{ filtros.principio }}">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+            <option value="">Todos</option>
+            <option value="activos"{% if filtros.estado == 'activos' %} selected{% endif %}>Activos</option>
+            <option value="inactivos"{% if filtros.estado == 'inactivos' %} selected{% endif %}>Inactivos</option>
+        </select>
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'medicamento_list' %}">Limpiar</a>
+    </div>
+</form>
+
+{% if medicamentos %}
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Código CUP</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Principio activo</th>
+                <th scope="col">Concentración</th>
+                <th scope="col">Forma farmacéutica</th>
+                <th scope="col">Presentación</th>
+                <th scope="col">Estado</th>
+                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for medicamento in medicamentos %}
+            <tr>
+                <td data-label="Código CUP">{{ medicamento.codigo_cup|default:"—" }}</td>
+                <td data-label="Nombre"><a href="{% url 'medicamento_detail' medicamento.pk %}">{{ medicamento.nombre }}</a></td>
+                <td data-label="Principio activo">{{ medicamento.principio_activo }}</td>
+                <td data-label="Concentración">{{ medicamento.concentracion }}</td>
+                <td data-label="Forma farmacéutica">{{ medicamento.forma_farmaceutica|default:"—" }}</td>
+                <td data-label="Presentación">{{ medicamento.presentacion }}</td>
+                <td data-label="Estado">
+                    {% if medicamento.activo %}<span class="badge badge--success">Activo</span>{% else %}<span class="badge badge--muted">Inactivo</span>{% endif %}
+                </td>
+                <td data-label="Acciones"><a class="table__action" href="{% url 'medicamento_detail' medicamento.pk %}">Ver ficha</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Paginación de medicamentos">
+    {% if page_obj.has_previous %}<a class="button button--ghost button--small" href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Anterior</a>{% endif %}
+    <span class="pagination__status">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="button button--ghost button--small" href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente →</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="notice notice--info" role="status">No se encontraron medicamentos con los filtros seleccionados.</div>
+{% endif %}
+{% endblock %}

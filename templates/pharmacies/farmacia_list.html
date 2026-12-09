@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Farmacias · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Farmacias</p>
+    <h1>Farmacias</h1>
+    <p class="panel__lead">Consulta y mantiene las farmacias y su ubicación territorial.</p>
+</header>
+<div class="toolbar">
+    <a class="button" href="{% url 'farmacia_create' %}"><span aria-hidden="true">+</span> Nueva farmacia</a>
+    <a class="button button--ghost" href="{% url 'admin_dashboard' %}"><span aria-hidden="true">←</span> Volver al panel</a>
+</div>
+<form class="filters" method="get" action="{% url 'farmacia_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-q">Buscar</label>
+        <input id="filtro-q" type="search" name="q" value="{{ filtros.q }}" placeholder="Nombre, código o dirección">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-provincia">Provincia</label>
+        <select id="filtro-provincia" name="provincia">
+            <option value="">Todas</option>
+            {% for provincia in provincias %}<option value="{{ provincia.pk }}"{% if filtros.provincia == provincia.pk|stringformat:'s' %} selected{% endif %}>{{ provincia.nombre }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-municipio">Municipio</label>
+        <select id="filtro-municipio" name="municipio">
+            <option value="">Todos</option>
+            {% for municipio in municipios %}<option value="{{ municipio.pk }}"{% if filtros.municipio == municipio.pk|stringformat:'s' %} selected{% endif %}>{{ municipio.nombre }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+            <option value="">Todos</option>
+            <option value="activa"{% if filtros.estado == 'activa' %} selected{% endif %}>Activas</option>
+            <option value="suspendida"{% if filtros.estado == 'suspendida' %} selected{% endif %}>Suspendidas</option>
+        </select>
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'farmacia_list' %}">Limpiar</a>
+    </div>
+</form>
+{% if farmacias %}
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr><th scope="col">Farmacia</th><th scope="col">Código interno</th><th scope="col">Código CoDPA</th><th scope="col">Municipio</th><th scope="col">Provincia</th><th scope="col">Estado</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
+        <tbody>
+            {% for farmacia in farmacias %}
+            <tr>
+                <td data-label="Farmacia"><a href="{% url 'farmacia_detail' farmacia.pk %}">{{ farmacia.nombre }}</a></td>
+                <td data-label="Código interno">{{ farmacia.codigo }}</td>
+                <td data-label="Código CoDPA">{{ farmacia.municipio.codigo }}</td>
+                <td data-label="Municipio">{{ farmacia.municipio.nombre }}</td>
+                <td data-label="Provincia">{{ farmacia.municipio.provincia.nombre }}</td>
+                <td data-label="Estado">{% if farmacia.activa %}<span class="badge badge--success">Activa</span>{% else %}<span class="badge badge--muted">Suspendida</span>{% endif %}</td>
+                <td data-label="Acciones"><a class="table__action" href="{% url 'farmacia_detail' farmacia.pk %}">Ver ficha</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Paginación de farmacias">
+    {% if page_obj.has_previous %}<a class="button button--ghost button--small" href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Anterior</a>{% endif %}
+    <span class="pagination__status">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="button button--ghost button--small" href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente →</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}<div class="notice notice--info" role="status">No se encontraron farmacias con los filtros seleccionados.</div>{% endif %}
+{% endblock %}

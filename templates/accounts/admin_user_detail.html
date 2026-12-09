@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}{{ usuario.username }} · Gestión de usuarios{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Usuarios</p>
+    <h1>{{ usuario.get_full_name|default:usuario.username }}</h1>
+    <p class="panel__lead">
+        Ficha de la cuenta. Desde aquí puedes consultar sus datos y cambiar su
+        estado. El rol no se modifica desde este panel.
+    </p>
+</header>
+
+<div class="toolbar">
+    <a class="button button--ghost" href="{% url 'admin_user_list' %}">
+        <span aria-hidden="true">←</span> Volver al listado
+    </a>
+    {% if usuario.is_pharmacy_worker %}
+        <a class="button" href="{% url 'admin_worker_assignment' usuario.pk %}">
+            Gestionar asignación
+        </a>
+    {% endif %}
+</div>
+
+<section class="detail-card" aria-labelledby="datos-cuenta">
+    <h2 id="datos-cuenta">Datos de la cuenta</h2>
+    <dl class="detail-grid">
+        <div>
+            <dt>Nombre completo</dt>
+            <dd>{{ usuario.get_full_name|default:"Sin nombre registrado" }}</dd>
+        </div>
+        <div>
+            <dt>Nombre de usuario</dt>
+            <dd>{{ usuario.username }}</dd>
+        </div>
+        <div>
+            <dt>Correo electrónico</dt>
+            <dd>{{ usuario.email }}</dd>
+        </div>
+        <div>
+            <dt>Rol</dt>
+            <dd><span class="badge">{{ usuario.get_role_display }}</span></dd>
+        </div>
+        <div>
+            <dt>Estado</dt>
+            <dd>
+                {% if usuario.is_active %}
+                    <span class="badge badge--success">Activa</span>
+                {% else %}
+                    <span class="badge badge--muted">Inactiva</span>
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Fecha de registro</dt>
+            <dd>{{ usuario.date_joined|date:"d/m/Y H:i" }}</dd>
+        </div>
+        <div>
+            <dt>Último acceso</dt>
+            <dd>
+                {% if usuario.last_login %}
+                    {{ usuario.last_login|date:"d/m/Y H:i" }}
+                {% else %}
+                    Todavía no ha iniciado sesión
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Superusuario</dt>
+            <dd>{% if usuario.is_superuser %}Sí{% else %}No{% endif %}</dd>
+        </div>
+    </dl>
+</section>
+
+<section class="detail-card" aria-labelledby="acciones-cuenta">
+    <h2 id="acciones-cuenta">Acciones</h2>
+    {% if es_uno_mismo %}
+        <p class="detail-note">
+            Esta es tu propia cuenta. Por seguridad, no puedes desactivarla
+            desde este panel.
+        </p>
+    {% elif usuario.is_active %}
+        <a class="button button--danger"
+           href="{% url 'admin_user_toggle_active' usuario.pk %}">
+            Desactivar cuenta
+        </a>
+    {% else %}
+        <a class="button"
+           href="{% url 'admin_user_toggle_active' usuario.pk %}">
+            Activar cuenta
+        </a>
+    {% endif %}
+    {% if puede_regenerar %}
+        <div class="toolbar">
+            <a class="button button--ghost"
+               href="{% url 'admin_password_reset' usuario.pk %}">
+                Regenerar contraseña temporal
+            </a>
+        </div>
+    {% endif %}
+</section>
+
+{% if usuario.is_pharmacy_worker %}
+    <section class="detail-card" aria-labelledby="asignacion-actual">
+        <h2 id="asignacion-actual">Asignación actual</h2>
+        {% if asignacion_activa %}
+            <div class="assignment">
+                <div>
+                    <p class="assignment__label">Farmacia asignada</p>
+                    <p class="assignment__name">{{ asignacion_activa.farmacia.nombre }}</p>
+                    <p class="assignment__meta">
+                        {{ asignacion_activa.farmacia.codigo }} ·
+                        {{ asignacion_activa.farmacia.municipio.nombre }},
+                        {{ asignacion_activa.farmacia.municipio.provincia.nombre }}
+                    </p>
+                    <p class="assignment__since">
+                        Desde el {{ asignacion_activa.fecha_inicio|date:"d/m/Y" }}
+                    </p>
+                </div>
+                <div class="assignment__actions">
+                    <a class="button button--small"
+                       href="{% url 'admin_worker_assignment' usuario.pk %}">
+                        Transferir
+                    </a>
+                    <a class="button button--ghost button--small"
+                       href="{% url 'admin_assignment_close' usuario.pk asignacion_activa.pk %}">
+                        Cerrar asignación
+                    </a>
+                </div>
+            </div>
+        {% else %}
+            <div class="notice notice--info" role="status">
+                El trabajador no tiene una asignación activa.
+            </div>
+            <a class="button" href="{% url 'admin_worker_assignment' usuario.pk %}">
+                Asignar a una farmacia
+            </a>
+        {% endif %}
+    </section>
+
+    <section class="detail-card" aria-labelledby="historial-asignaciones">
+        <h2 id="historial-asignaciones">Historial de asignaciones</h2>
+        {% if asignaciones %}
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Farmacia</th>
+                            <th scope="col">Desde</th>
+                            <th scope="col">Hasta</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for asignacion in asignaciones %}
+                            <tr>
+                                <td data-label="Farmacia">
+                                    {{ asignacion.farmacia.nombre }}
+                                    <span class="table__meta">{{ asignacion.farmacia.codigo }}</span>
+                                </td>
+                                <td data-label="Desde">{{ asignacion.fecha_inicio|date:"d/m/Y" }}</td>
+                                <td data-label="Hasta">
+                                    {% if asignacion.fecha_fin %}
+                                        {{ asignacion.fecha_fin|date:"d/m/Y" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td data-label="Estado">
+                                    {% if asignacion.activa %}
+                                        <span class="badge badge--success">Activa</span>
+                                    {% else %}
+                                        <span class="badge badge--muted">Cerrada</span>
+                                    {% endif %}
+                                </td>
+                                <td data-label="Acciones">
+                                    {% if asignacion.activa %}
+                                        <a class="table__action"
+                                           href="{% url 'admin_assignment_close' usuario.pk asignacion.pk %}">
+                                            Cerrar
+                                        </a>
+                                    {% else %}
+                                        <span class="table__meta">Conservada</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="detail-note">Todavía no hay asignaciones registradas.</p>
+        {% endif %}
+    </section>
+{% elif usuario.is_citizen %}
+    <div class="notice notice--info" role="status">
+        Las cuentas de ciudadano se crean desde el registro público. Aquí solo
+        se pueden consultar y activar o desactivar; su rol no se modifica.
+    </div>
+{% else %}
+    <div class="notice notice--info" role="status">
+        Esta cuenta administra la plataforma con el rol de administrador. No
+        tiene privilegios de superusuario y el inventario es de solo lectura.
+    </div>
+{% endif %}
+{% endblock %}

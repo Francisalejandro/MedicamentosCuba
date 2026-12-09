@@ -1,0 +1,137 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Existencias · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área del trabajador de farmacia{% endblock %}
+
+{% block section_label %}Existencias{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Mi farmacia · Consulta</p>
+    <h1>Existencias</h1>
+    <p class="app-welcome__lead">
+        Consulta las presentaciones disponibles en {{ farmacia.nombre }}. Para
+        modificar cantidades usa las acciones de registro, entrada, salida o
+        corrección de existencias.
+    </p>
+</header>
+
+<nav class="toolbar" aria-label="Navegación de inventario">
+    <a class="button" href="{% url 'inventario_create' %}">
+        Registrar existencias
+    </a>
+    <a class="button button--ghost" href="{% url 'movimiento_list' %}">
+        Ver historial de movimientos
+    </a>
+    <a class="button button--ghost" href="{% url 'pharmacy_dashboard' %}">
+        <span aria-hidden="true">←</span> Volver al panel
+    </a>
+</nav>
+
+<form class="filters" method="get" action="{% url 'inventario_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-q">Buscar medicamento</label>
+        <input id="filtro-q" type="search" name="q" value="{{ filtros.q }}"
+               placeholder="Nombre, principio activo, concentración o presentación">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+            <option value="">Todos</option>
+            {% for valor, etiqueta in estados %}
+                <option value="{{ valor }}"{% if filtros.estado == valor %} selected{% endif %}>
+                    {{ etiqueta }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'inventario_list' %}">Limpiar</a>
+    </div>
+</form>
+
+{% if inventarios %}
+    <div class="table-wrap">
+        <table class="table">
+            <caption class="visually-hidden">
+                Existencias de {{ farmacia.nombre }}, ordenadas por medicamento.
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Medicamento</th>
+                    <th scope="col">Concentración</th>
+                    <th scope="col">Presentación</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Última actualización</th>
+                    <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inventario in inventarios %}
+                    <tr>
+                        <td data-label="Medicamento">
+                            <a href="{% url 'inventario_detail' inventario.pk %}">
+                                {{ inventario.medicamento.nombre }}
+                            </a>
+                        </td>
+                        <td data-label="Concentración">
+                            {{ inventario.medicamento.concentracion }}
+                        </td>
+                        <td data-label="Presentación">
+                            {{ inventario.medicamento.presentacion }}
+                        </td>
+                        <td data-label="Cantidad">{{ inventario.cantidad }}</td>
+                        <td data-label="Estado">
+                            {% if inventario.cantidad %}
+                                <span class="badge badge--success">Disponible</span>
+                            {% else %}
+                                <span class="badge badge--muted">Agotado</span>
+                            {% endif %}
+                        </td>
+                        <td data-label="Última actualización">
+                            {{ inventario.fecha_actualizacion|date:"d/m/Y H:i" }}
+                        </td>
+                        <td data-label="Acciones">
+                            <a class="table__action"
+                               href="{% url 'inventario_detail' inventario.pk %}">
+                                Ver detalle
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Paginación de existencias">
+            {% if page_obj.has_previous %}
+                <a class="button button--ghost button--small"
+                   href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+                    ← Anterior
+                </a>
+            {% endif %}
+            <span class="pagination__status">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+            </span>
+            {% if page_obj.has_next %}
+                <a class="button button--ghost button--small"
+                   href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+                    Siguiente →
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="notice notice--info" role="status">
+        {% if filtros.q or filtros.estado %}
+            No se encontraron existencias con los filtros seleccionados.
+        {% else %}
+            Todavía no hay existencias registradas en tu farmacia.
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}{{ medicamento.nombre }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Catálogo</p>
+    <h1>{{ medicamento.nombre }}</h1>
+    <p class="panel__lead">Ficha del medicamento registrado en el catálogo.</p>
+</header>
+
+<div class="toolbar">
+    <a class="button" href="{% url 'medicamento_update' medicamento.pk %}">Editar</a>
+    <a class="button button--ghost" href="{% url 'medicamento_toggle_estado' medicamento.pk %}">Cambiar disponibilidad</a>
+    <a class="button button--ghost" href="{% url 'medicamento_list' %}"><span aria-hidden="true">←</span> Volver al catálogo</a>
+</div>
+
+<section class="detail-card">
+    <h2>Datos del medicamento</h2>
+    <dl class="detail-grid">
+        <div><dt>Código CUP</dt><dd>{{ medicamento.codigo_cup|default:"—" }}</dd></div>
+        <div><dt>Nombre</dt><dd>{{ medicamento.nombre }}</dd></div>
+        <div><dt>Principio activo</dt><dd>{{ medicamento.principio_activo }}</dd></div>
+        <div><dt>Principios activos del catálogo</dt><dd>{% for principio in medicamento.principios_activos.all %}<span class="badge">{{ principio.nombre }}</span> {% empty %}—{% endfor %}</dd></div>
+        <div><dt>Concentración</dt><dd>{{ medicamento.concentracion }}</dd></div>
+        <div><dt>Forma farmacéutica</dt><dd>{{ medicamento.forma_farmaceutica|default:"—" }}</dd></div>
+        <div><dt>Presentación</dt><dd>{{ medicamento.presentacion }}</dd></div>
+        <div><dt>Presentación comercial</dt><dd>{{ medicamento.presentacion_comercial|default:"—" }}</dd></div>
+        <div><dt>Contenido del envase</dt><dd>{{ medicamento.contenido_envase|default:"—" }}</dd></div>
+        <div><dt>Disponibilidad</dt><dd>{% if medicamento.activo %}<span class="badge badge--success">Activo</span>{% else %}<span class="badge badge--muted">Inactivo</span>{% endif %}</dd></div>
+        <div><dt>Fecha de registro</dt><dd>{{ medicamento.fecha_registro|date:"d/m/Y" }}</dd></div>
+        <div><dt>Descripción</dt><dd>{{ medicamento.descripcion|default:"Sin descripción" }}</dd></div>
+    </dl>
+</section>
+
+<section class="detail-card">
+    <h2>Solicitudes relacionadas</h2>
+    {% if solicitudes %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th scope="col">Solicitud</th><th scope="col">Trabajador</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+                {% for solicitud in solicitudes %}
+                <tr>
+                    <td data-label="Solicitud">#{{ solicitud.pk }}</td>
+                    <td data-label="Trabajador">{{ solicitud.trabajador.username }}</td>
+                    <td data-label="Estado"><span class="badge">{{ solicitud.get_estado_display }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p class="detail-note">No hay solicitudes asociadas a este medicamento.</p>{% endif %}
+</section>
+
+<section class="detail-card">
+    <h2>Existencias registradas</h2>
+    {% if inventarios %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th scope="col">Farmacia</th><th scope="col">Cantidad</th></tr></thead>
+            <tbody>
+                {% for inventario in inventarios %}
+                <tr><td data-label="Farmacia">{{ inventario.farmacia.nombre }}</td><td data-label="Cantidad">{{ inventario.cantidad }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p class="detail-note">Todavía no hay existencias registradas.</p>{% endif %}
+</section>
+
+<section class="detail-card">
+    <h2>Procedencia documental</h2>
+    {% if procedencias %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th scope="col">Fuente</th><th scope="col">Página</th><th scope="col">Estado</th><th scope="col">Método</th></tr></thead>
+            <tbody>
+                {% for registro in procedencias %}
+                <tr>
+                    <td data-label="Fuente">{{ registro.fuente.nombre_documento }} ({{ registro.fuente.anio|default:"s/año" }})</td>
+                    <td data-label="Página">{{ registro.pagina_fuente|default:"—" }}</td>
+                    <td data-label="Estado">{{ registro.get_estado_verificacion_display }}</td>
+                    <td data-label="Método">{{ registro.get_metodo_verificacion_display }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p class="detail-note">Todavía no hay registros de procedencia.</p>{% endif %}
+</section>
+{% endblock %}

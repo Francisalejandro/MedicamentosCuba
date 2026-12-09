@@ -1,0 +1,102 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}Mi farmacia · MedicamentosCuba{% endblock %}
+
+{% block area_label %}Área del trabajador de farmacia{% endblock %}
+
+{% block content %}
+<header class="app-welcome">
+    <p class="eyebrow">Panel de trabajo</p>
+    <h1>Hola, {{ user.get_full_name|default:user.username }}</h1>
+    <p class="app-welcome__lead">
+        Gestiona las existencias y consulta el historial de movimientos de tu
+        farmacia asignada.
+    </p>
+</header>
+
+{% if estado_asignacion == "vigente" %}
+    <section class="assignment" aria-labelledby="farmacia-asignada">
+        <div>
+            <p class="assignment__label">Farmacia asignada</p>
+            <h2 id="farmacia-asignada" class="assignment__name">
+                {{ asignacion.farmacia.nombre }}
+            </h2>
+            <p class="assignment__meta">
+                Código {{ asignacion.farmacia.codigo }} ·
+                {{ asignacion.farmacia.municipio.nombre }},
+                {{ asignacion.farmacia.municipio.provincia.nombre }}
+            </p>
+        </div>
+        <p class="assignment__since">
+            Asignación activa desde el {{ asignacion.fecha_inicio|date:"d/m/Y" }}
+        </p>
+    </section>
+{% elif estado_asignacion == "futura" %}
+    <div class="app-notice" role="status">
+        <span class="app-notice__icon" aria-hidden="true">
+            {% include "dashboards/_icon.html" with icon="info" %}
+        </span>
+        <p>
+            <strong>Tu asignación todavía no está vigente.</strong>
+            Comenzará el {{ asignacion_detectada.fecha_inicio|date:"d/m/Y" }} en
+            {{ asignacion_detectada.farmacia.nombre }}. Hasta esa fecha no podrás
+            gestionar existencias ni consultar movimientos.
+        </p>
+    </div>
+{% elif estado_asignacion == "cerrada" %}
+    <div class="app-notice" role="status">
+        <span class="app-notice__icon" aria-hidden="true">
+            {% include "dashboards/_icon.html" with icon="info" %}
+        </span>
+        <p>
+            <strong>Tu asignación está cerrada.</strong>
+            No tienes una farmacia asignada actualmente. Un administrador debe
+            crear una nueva asignación para que puedas gestionar existencias y
+            consultar movimientos.
+        </p>
+    </div>
+{% elif estado_asignacion == "farmacia_suspendida" %}
+    <div class="app-notice" role="status">
+        <span class="app-notice__icon" aria-hidden="true">
+            {% include "dashboards/_icon.html" with icon="info" %}
+        </span>
+        <p>
+            <strong>La farmacia {{ asignacion_detectada.farmacia.nombre }} está suspendida.</strong>
+            No se pueden realizar operaciones de inventario mientras la farmacia
+            permanezca en ese estado. Contacta con un administrador.
+        </p>
+    </div>
+{% elif estado_asignacion == "inconsistente" %}
+    <div class="app-notice" role="status">
+        <span class="app-notice__icon" aria-hidden="true">
+            {% include "dashboards/_icon.html" with icon="info" %}
+        </span>
+        <p>
+            <strong>No se pudo determinar tu farmacia asignada.</strong>
+            Los datos de asignación requieren revisión administrativa. Contacta
+            con un administrador antes de continuar.
+        </p>
+    </div>
+{% else %}
+    <div class="app-notice" role="status">
+        <span class="app-notice__icon" aria-hidden="true">
+            {% include "dashboards/_icon.html" with icon="info" %}
+        </span>
+        <p>
+            <strong>No tienes una asignación activa.</strong>
+            Un administrador debe asignarte a una farmacia para que puedas gestionar
+            existencias y consultar movimientos.
+        </p>
+    </div>
+{% endif %}
+
+<section class="module-grid" aria-label="Accesos del trabajador de farmacia">
+    {% for clave, datos in secciones.items %}
+        {% if estado_asignacion == "vigente" %}
+            {% include "dashboards/_module_card.html" with titulo=datos.0 descripcion=datos.1 clave=clave %}
+        {% else %}
+            {% include "dashboards/_module_card.html" with titulo=datos.0 descripcion=datos.1 clave=clave provisional=True disabled=True %}
+        {% endif %}
+    {% endfor %}
+</section>
+{% endblock %}

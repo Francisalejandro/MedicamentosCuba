@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card auth__card--wide">
+        <p class="eyebrow">Administración</p>
+        <h1>{{ titulo }}</h1>
+        <p class="auth__subtitle">{{ subtitulo }}</p>
+
+        <div class="notice notice--info" role="status">
+            La contraseña temporal la genera el sistema y se mostrará una sola
+            vez al terminar. No se guarda en texto plano.
+        </div>
+
+        <form class="form" method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form__alert" role="alert">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                {% if field.is_hidden %}
+                    {{ field }}
+                {% else %}
+                    {% include "accounts/_field.html" with field=field %}
+                {% endif %}
+            {% endfor %}
+
+            <button class="button button--block" type="submit">{{ boton }}</button>
+        </form>
+
+        <p class="auth__alt">
+            <a href="{% url volver_url %}">Volver a la gestión de usuarios</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

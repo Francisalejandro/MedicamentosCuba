@@ -1,18 +1,19 @@
 """Rutas principales del proyecto MedicamentosCuba.
 
-En esta etapa solo se expone el panel de administración de Django y una
-página de inicio provisional. Las rutas de cada aplicación se añadirán aquí
-en las siguientes etapas, por ejemplo::
-
-    path("medicamentos/", include("apps.medicines.urls")),
+Incluye el panel de administración de Django, la página pública de inicio y
+las rutas de cuentas, autenticación y paneles por rol.
 """
 
 from django.contrib import admin
-from django.urls import path
-from django.views.generic import TemplateView
+from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # Página provisional que comprueba que las plantillas funcionan.
-    path("", TemplateView.as_view(template_name="base.html"), name="home"),
+    # Búsqueda pública: portada, resultados y ficha de cada medicamento.
+    path("", include("apps.search.urls")),
+    # Las rutas concretas van antes del comodín de secciones de accounts.
+    path("", include("apps.medicines.urls")),
+    path("", include("apps.pharmacies.urls")),
+    path("", include("apps.inventory.urls")),
+    path("", include("apps.accounts.urls")),
 ]

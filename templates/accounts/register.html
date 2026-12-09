@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Crear una cuenta · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <div class="auth__card auth__card--wide">
+        <p class="eyebrow">MedicamentosCuba</p>
+        <h1>Crea tu cuenta de ciudadano</h1>
+        <p class="auth__subtitle">
+            Regístrate para consultar medicamentos y farmacias. Las cuentas de
+            trabajadores y administradores las crea la administración.
+        </p>
+
+        <form class="form" method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form__alert" role="alert">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                {% if field.is_hidden %}
+                    {{ field }}
+                {% else %}
+                    {% include "accounts/_field.html" with field=field %}
+                {% endif %}
+            {% endfor %}
+
+            <button class="button button--block" type="submit">Crear cuenta</button>
+        </form>
+
+        <p class="auth__alt">
+            ¿Ya tienes una cuenta?
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

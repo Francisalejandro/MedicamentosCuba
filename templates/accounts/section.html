@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Sección inicial</p>
+    <h1>{{ titulo }}</h1>
+    <p class="panel__lead">{{ descripcion }}</p>
+</header>
+
+<div class="notice notice--info" role="status">
+    Esta sección estará disponible en una próxima etapa. La estructura de
+    navegación y el control de acceso ya están preparados.
+</div>
+
+<a class="button button--ghost" href="{% url nombre_panel %}">
+    <span aria-hidden="true">←</span> Volver a mi panel
+</a>
+{% endblock %}

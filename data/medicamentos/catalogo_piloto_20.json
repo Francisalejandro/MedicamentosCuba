@@ -1,0 +1,1475 @@
+{
+  "nombre": "Catálogo piloto de 20 medicamentos del CBM 2025",
+  "version": "piloto-1",
+  "fecha_preparacion": "2026-11-29",
+  "fuente": {
+    "institucion": "Ministerio de Salud Pública de Cuba (MINSAP)",
+    "url": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+    "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+    "fecha_publicacion_pagina": "2026-02-10",
+    "anio_documento": 2025,
+    "contraste": "Cuadro Básico de Medicamentos y Productos Naturales 2018 (CECMED/MINSAP)",
+    "metodo_verificacion": "Códigos CUP localizados en el texto extraído del PDF 2025 y contrastados con el PDF 2018 de CECMED. Sin verificación visual directa: el modelo no dispone de visor de PDF.",
+    "repositorio": "Organización Mundial de la Salud / Organización Panamericana de la Salud (OMS/OPS)",
+    "nombre_documento": "Cuadro Básico de Medicamentos y Productos Naturales de Cuba 2025",
+    "nota_autoria": "Corrección 12C-B: en 12A/12B se atribuyó erróneamente la autoría del documento a la ONEI. La institución responsable es el MINSAP; la ONEI no intervino en este documento.",
+    "leyenda_distribucion": {
+      "FCIA": "Venta en la red de farmacias comunitarias.",
+      "FPM": "Farmacia Principal Municipal (dentro de FCIA).",
+      "FCEA": "Farmacia Comunitaria Especial de Área (dentro de FCIA).",
+      "FCN": "Farmacia Comunitaria Normal (dentro de FCIA).",
+      "FAH": "Farmacia de Atención Hospitalaria (dentro de FCIA).",
+      "UEI": "Uso exclusivo en hospitales, policlínicas u otras instituciones de salud; no autorizada su venta en farmacias comunitarias."
+    },
+    "nota_distribucion": "Las siglas se tomaron de la introducción/leyenda del propio PDF 2025. No fue posible asignar de forma fiable los valores de cada columna a las 20 filas: la extracción omite celdas vacías y sustituye glifos, por lo que niveles_distribucion se mantiene en null. La distribución planificada no equivale a existencias reales.",
+    "nota_vigencia": "Documento del año 2025. No se afirma vigencia normativa ni disponibilidad en 2026."
+  },
+  "total_registros": 20,
+  "medicamentos": [
+    {
+      "codigo_cup": "33891885350000",
+      "nombre": "Acetazolamida",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Acetazolamida"
+      ],
+      "concentracion": "250 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": "Estuche",
+      "descripcion_original": "1 A C E T A Z 佌 A M IDA ′ 5 0 ⁍ 䜠 E S T ⸠ X ′ 0 T A B L E T A S E 1 1 1 1 1 1 2 1 21. 4 ㄶ",
+      "descripcion_original_2018": "1 ACETAZOLAMIDA 250 MG EST. X 2 BLISTER X 10 TABS. C/U E 1 1 1 1 1 1 ㈱ 21,4 㔵",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 8,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 8). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "20 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 2 blísteres x 10 tabletas",
+          "valor_corregido": "Estuche x 20 tabletas",
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        },
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 20 tabletas",
+          "valor_corregido": "Estuche",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 8,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892495220000",
+      "nombre": "Aciclovir",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Aciclovir"
+      ],
+      "concentracion": "200 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": "Estuche",
+      "descripcion_original": "1 A C ICL 佖 IR 2 0 0 ⁍ 䜠 E S T U C H E ⁘ 2 0 ⁔ A B L E T A S E 1 1 1 1 1 6 6 ⸴ ㈵",
+      "descripcion_original_2018": "1 ACICLOVIR 200 MG EST. X 2 BLISTER X 10 TABS. C/U. E 1 1 1 1 1 6 6,4 㔵",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 8,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 8). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "20 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 2 blísteres x 10 tabletas",
+          "valor_corregido": "Estuche x 20 tabletas",
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        },
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 20 tabletas",
+          "valor_corregido": "Estuche",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 8,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892494970000",
+      "nombre": "Aciclovir",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Aciclovir"
+      ],
+      "concentracion": "5%",
+      "forma_farmaceutica": "Crema",
+      "presentacion_comercial": "Tubo",
+      "descripcion_original": "1 A C ICL 佖 IR C R E M A ‵ % ⁔ U B 传 X 1 5 ⁇ . E 1 1 1 1 1 1 1 3 13. 2 ㄷ",
+      "descripcion_original_2018": "1 ACICLOVIR CREMA 5% TUBO X 15 G. E 1 1 1 1 1 2 ㄳ 13,2 㔴",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 8,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 8). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "15 g",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Tubo x 15 g",
+          "valor_corregido": "Tubo",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 8,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33896412050000",
+      "nombre": "Ácido fólico",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Ácido fólico"
+      ],
+      "concentracion": "1 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 Á C IDO F 퍌 ICO 1 M G ⁘ 2 0 T A B L E T A S ⸠ E 1 1 1 1 1 1 1 0 10. 1 ㄰",
+      "descripcion_original_2018": "1 ÁCIDO FOLICO 1MG X 20 TABLETAS. E 1 1 1 1 1 1 ㄰ 10,1 ㄰",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 8,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 8). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "20 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 20 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 8,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33896207730000",
+      "nombre": "Ácido acetilsalicílico",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Ácido acetilsalicílico"
+      ],
+      "concentracion": "500 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 Á C IDO A C E T 䥌 S A L ICÍ L ICO 5 0 0 M 䜬 ⁔ A B L E T A S E 1 1 1 1 1 1 2 2 ⸱ 㘰 - ㄰",
+      "descripcion_original_2018": "1 ÁCIDO ACETILSALICÍLICO 500 MG, FRASCO CON 500 TABLETAS E 1 1 1 1 1 1 2 2,1 ㄳ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 8,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 8). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": null,
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Frasco con 500 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        },
+        {
+          "campo": "contenido_envase",
+          "valor_anterior": "500 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "El CBM 2025 solo dice «500 MG TABLETAS» y no declara contenido del envase. Las 500 tabletas se conservan como dato histórico del CBM 2018."
+        },
+        {
+          "campo": "contenido_envase_historico",
+          "valor_anterior": null,
+          "valor_corregido": {
+            "valor": "500 tabletas",
+            "fuente": "CBM 2018 de CECMED/MINSAP"
+          },
+          "fuente_respaldo": "Descripción original del CBM 2018: «FRASCO CON 500 TABLETAS»."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "No recuperado del CBM 2025; dato de 2018 registrado por separado como histórico",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "contenido_envase_historico": {
+        "valor": "500 tabletas",
+        "fuente": "CBM 2018 de CECMED/MINSAP",
+        "anio": 2018,
+        "observacion": "Dato histórico del documento 2018 («FRASCO CON 500 TABLETAS»). No se presenta como dato confirmado del CBM 2025."
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 8,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892083050000",
+      "nombre": "Acetilcisteína",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Acetilcisteína"
+      ],
+      "concentracion": "10%",
+      "forma_farmaceutica": "Solución inyectable",
+      "presentacion_comercial": "Ampolla",
+      "descripcion_original": "1 A C E T 䥌 C 䥓 T E INA ‱ 0 % ⃁ M P U L A 砠 1 M L E 1 2 2 5 25. 2 㔲",
+      "descripcion_original_2018": "1 ACETILCISTEINA 10% AMPULAS x 1ML E 1 2 ㈵ 25,2 㔲",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 8,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 8). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "1 ml",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Ampollas x 1 ml",
+          "valor_corregido": "Ampolla",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 8,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33899931350000",
+      "nombre": "Albendazol",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Albendazol"
+      ],
+      "concentracion": "200 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": "Frasco",
+      "descripcion_original": "1 A L B E N D A Z 佌 ′ 0 0 M 䜬 ⁆ R A S C 传 X ′ 0 T A B L E T A S E 1 1 1 1 1 1 6 6 ⸱ 㔴",
+      "descripcion_original_2018": "1 ALBENDAZOL 200MG/TABS. FCO. X 20 TABLETAS E 1 1 1 1 1 1 6 6,1 㔷",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 9,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 9). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "20 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Frasco x 20 tabletas",
+          "valor_corregido": "Frasco",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 9,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892280380000",
+      "nombre": "Alopurinol",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Alopurinol"
+      ],
+      "concentracion": "100 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 A L 佐 U R INOL ‱ 0 0 ⁍ 䜠 X ‱ 0 T A B L E T A S ⸠ E 1 1 1 1 1 1 2 2 ⸳ 㠴",
+      "descripcion_original_2018": "1 ALOPURINOL 100 MG X 10 TABLETAS. E 1 1 1 1 1 1 2 2,3 㠴",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 9,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 9). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "10 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 10 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 9,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33896221270000",
+      "nombre": "Alprazolam",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Alprazolam"
+      ],
+      "concentracion": "0,5 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 A L P R A Z 佌 A M ‰ ⸵ ⁍ 䜠 X ‴ 0 T A B L E T A S E 1 1 1 1 1 1 2 4 24. 3 P ㄷ",
+      "descripcion_original_2018": "1 ALPRAZOLAM 0.5 MG X 40 TABLETAS E 1 1 1 1 1 1 ㈴ 24,3",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 9,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 9). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "40 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 40 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 9,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892027700000",
+      "nombre": "Aminofilina",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Aminofilina"
+      ],
+      "concentracion": "250 mg/10 ml",
+      "forma_farmaceutica": "Solución inyectable",
+      "presentacion_comercial": "Ampolla",
+      "descripcion_original": "1 A M INOF 䥌 INA ′ 5 0 ⁍ 䜠 X ‱ 0 M L X 1 ⃁ M P U L A S . V 1 1 2 5 25. 1 ㄶ",
+      "descripcion_original_2018": "1 AMINOFILINA 250 MG X 10 ML X 1 AMPULAS. V 1 1 ㈵ 25,1 ㄶ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 9,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 9). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "10 ml",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Ampollas x 10 ml",
+          "valor_corregido": "Ampolla",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 9,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33891420310000",
+      "nombre": "Amlodipino",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Amlodipino"
+      ],
+      "concentracion": "10 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": "Estuche",
+      "descripcion_original": "1 A M L ODI P INO 1 0 ⁍ 䜬 ⁅ S T U C H A P OR 3 0 ⁔ A B L E T A S E 1 1 1 1 1 1 1 2 12. 3 㠳",
+      "descripcion_original_2018": "1 AMLODIPINO 10 MG, EST. X 3 BLISTER X 10 TABS C/U E 1 1 1 1 1 1 ㄲ 12,3 㠳",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 10,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 10). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "30 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 3 blísteres x 10 tabletas",
+          "valor_corregido": "Estuche x 30 tabletas",
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        },
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 30 tabletas",
+          "valor_corregido": "Estuche",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 10,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892401660000",
+      "nombre": "Amoxicilina",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Amoxicilina"
+      ],
+      "concentracion": "500 mg",
+      "forma_farmaceutica": "Cápsulas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 A M 佘 ICI L INA ‵ 0 0 ⁍ 䜠 X 2 0 C Á P S U L A S E 1 1 1 1 1 1 6 6 ⸲ A ㄳ",
+      "descripcion_original_2018": "1 AMOXICILINA 500 MG X 20 CAPSULAS E 1 1 1 1 1 1 6 6,2 ㄳ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 10,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 10). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "20 cápsulas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 20 cápsulas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 10,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892401060000",
+      "nombre": "Amoxicilina + Sulbactam",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Amoxicilina",
+        "Sulbactam"
+      ],
+      "concentracion": "500 mg + 250 mg",
+      "forma_farmaceutica": "Polvo liofilizado para solución inyectable",
+      "presentacion_comercial": "Bulbo",
+      "descripcion_original": "1 A M 佘 ICI L INA CON S U L B A C T A N ( 5 0 0 M G + 2 5 0 M 䜩 ⁂ U L B 伮 V 1 1 6 6 ⸲ A ㄳ",
+      "descripcion_original_2018": "1 AMOXICILINA CON SULBACTAN BBO (500MG+250MG) V 1 1 6 6,2 ㄳ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 10,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 10). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Discrepancia corregida: la fila indica «POLVO LIOF P/SOL INY BULBO». Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": null,
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Bulbo",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        },
+        {
+          "campo": "forma_farmaceutica",
+          "valor_anterior": "Polvo liofilizado para solución inyectable",
+          "valor_corregido": "Bulbo",
+          "fuente_respaldo": "Descripción original del CBM 2025 y CBM 2018 («BULBO»)."
+        },
+        {
+          "campo": "forma_farmaceutica",
+          "valor_anterior": "Bulbo",
+          "valor_corregido": null,
+          "fuente_respaldo": "Observación 12C-B1: un bulbo es recipiente/presentación, no forma farmacéutica. El CBM 2025 no permite confirmar la forma farmacéutica; queda pendiente de verificación visual."
+        },
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": null,
+          "valor_corregido": "Bulbo",
+          "fuente_respaldo": "Fila del CUP 33892401060000 en el CBM 2025: «... (500 MG + 250 MG) BULBO», recuperado por extracción textual con sustitución de glifos; sin verificación visual. El CBM 2018 también registra «BBO»."
+        },
+        {
+          "campo": "forma_farmaceutica",
+          "valor_anterior": null,
+          "valor_corregido": "Polvo liofilizado para solución inyectable",
+          "fuente_respaldo": "Verificación visual 12C-D: la fila del CUP 33892401060000 dice «POLVO LIOF P/SOL INY BULBO». Se corrige el valor dejado en null en 12C-B1."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "No recuperada de forma fiable del CBM 2025; pendiente de verificación visual",
+        "presentacion_comercial": "Extracción textual del CBM 2025 con glifos («BULBO»); sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "discrepancia",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 10,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": "La fuente visual muestra «POLVO LIOF P/SOL INY BULBO»; el JSON tenía forma_farmaceutica=null desde 12C-B1. Corregido en esta subfase.",
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33891481660000",
+      "nombre": "Atenolol",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Atenolol"
+      ],
+      "concentracion": "25 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 A T E N 佌 佌 ′ 5 ⁍ 䜠 X 5 0 T A B L E T A S E 1 1 1 1 1 1 1 2 12. 3 ㄷ",
+      "descripcion_original_2018": "1 ATENOLOL 25 MG X 50 TABLETAS E 1 1 1 1 3 1 ㄲ 12,3 ㄷ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 10,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 10). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "50 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 50 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 10,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33893226960000",
+      "nombre": "Atorvastatina",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Atorvastatina"
+      ],
+      "concentracion": "20 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": "Estuche",
+      "descripcion_original": "1 A T ORV A S T A T INA ′ 0 ⁍ 䜠 E S T U C H E ⁐ OR 3 0 ⁔ A B L E T A S . E 1 1 1 1 1 1 2 12. 6 ㄶ",
+      "descripcion_original_2018": "1 ATORVASTATINA 20 MG EST. X 3 BLISTER X 10 TABS C/U E 1 1 1 1 1 ㄲ 12,6 ㄶ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 10,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 10). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "30 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 3 blísteres x 10 tabletas",
+          "valor_corregido": "Estuche x 30 tabletas",
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        },
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 30 tabletas",
+          "valor_corregido": "Estuche",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 10,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33899936690000",
+      "nombre": "Atazanavir + Ritonavir",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Atazanavir",
+        "Ritonavir"
+      ],
+      "concentracion": "300 mg + 100 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 A T A Z A N A V IR 3 0 0 ⁍ 䜠 + R 䥔 ONA V IR 1 0 0 M 䜠 X ″ 0 T A B L E T A S E S P 1 1 1 1 6 6 ⸴ ㄳ",
+      "descripcion_original_2018": "1 ATAZANAVIR 300 MG + RITONAVIR 100MG X 30 TABLETAS ESP 1 1 1 1 6 6,4 ㄳ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 10,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 10). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "30 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 30 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 10,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33893441110000",
+      "nombre": "Ciproterona + Etinilestradiol",
+      "nombre_comercial": "Estracip",
+      "principios_activos": [
+        "Ciproterona",
+        "Etinilestradiol"
+      ],
+      "concentracion": "2 mg + 0,03 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 C 䥐 R 佔 E R ONA 2 M 䜫 E T INI L E S T R A D 䥏 L ‰ ⰰ 3 M 䜠 X ‶ 3 T A B L E T A S ⁅ S T R A C 䥐 ) E 1 1 1 1 1 1 1 8 18. 3 ㄳ",
+      "descripcion_original_2018": "1 CIPROTERONA 2MG+ETINILESTRADIOL 0,03MG X 63 TABLETAS ( ESTRACIP) E 1 1 1 1 1 2 ㄸ 18,3 ㄳ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 12,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 12). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "63 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Estuche x 63 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 12,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892406540000",
+      "nombre": "Cefalexina",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Cefalexina"
+      ],
+      "concentracion": "250 mg/5 ml",
+      "forma_farmaceutica": "Polvo para suspensión oral",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 C E F A L E X INA ′ 5 0 M 䜯 5 M L P 佌 V 传 P ⽓ U S P E N S 䧓 N ‶ 0 ⁍ L E 1 1 1 1 1 1 6 6 ⸲ A 㠳",
+      "descripcion_original_2018": "1 CEFALEXINA 250MG/5ML POLVO P/SUSP. 60 ML E 1 1 1 1 1 1 6 6,2 㠳",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 12,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 12). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "60 ml",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Frasco x 60 ml",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 12,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33892401490000",
+      "nombre": "Ciprofloxacina",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Ciprofloxacina"
+      ],
+      "concentracion": "250 mg",
+      "forma_farmaceutica": "Tabletas",
+      "presentacion_comercial": null,
+      "descripcion_original": "1 C 䥐 R 但 L 佘 A C INA ′ 5 0 M 䜠 X ′ 0 T A B L E T A S E 1 1 1 1 1 1 6 6 ⸲ V 㔲",
+      "descripcion_original_2018": "1 CIPROFLOXACINA 250 MG X 20 TABLETAS E 1 1 1 1 1 1 6 6,2 ㄰",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 12,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 12). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "20 tabletas",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "x 20 tabletas",
+          "valor_corregido": null,
+          "fuente_respaldo": "Descripción original del CBM 2025 (página indicada), contrastada con CBM 2018."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 12,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    },
+    {
+      "codigo_cup": "33894217050000",
+      "nombre": "Cloranfenicol",
+      "nombre_comercial": null,
+      "principios_activos": [
+        "Cloranfenicol"
+      ],
+      "concentracion": "0,5%",
+      "forma_farmaceutica": "Colirio",
+      "presentacion_comercial": "Frasco",
+      "descripcion_original": "1 C L ORA N F E N ICOL ‰ ⸵ % C 佌 IRI 传 F R A S C 传 X ‵ ⁍ L E 1 1 1 1 1 2 2 1 21. 1 ㄳ",
+      "descripcion_original_2018": "1 CLORANFENICOL 0.5% COLIRIO FCO. X 5 ML E 1 1 1 1 1 2 ㈱ 21,1 ㄳ",
+      "niveles_distribucion": null,
+      "fuente": "Ministerio de Salud Pública de Cuba (MINSAP) — Cuadro Básico de Medicamentos y Productos Naturales 2025, publicado por OMS/OPS",
+      "documento": "cuba-neml-2025.pdf",
+      "url_fuente": "https://cdn.who.int/media/docs/default-source/essential-medicines/national-essential-medicines-lists-(neml)/paho_neml/cuba-neml-2025.pdf?sfvrsn=738c8bae_1&download=true",
+      "fecha_publicacion": "2026-02-10",
+      "anio_documento": 2025,
+      "fecha_consulta": "2026-11-29",
+      "sha256_documento": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+      "pagina_fuente": 13,
+      "requiere_revision": false,
+      "revision_notas": "Verificación visual realizada el 2026-11-29 sobre el PDF original (página impresa 13). CUP, denominación, principios y su orden, concentración, forma, presentación y contenido comprobados en la imagen. Los niveles de distribución no se incorporan por no poder asignarlos con fiabilidad. No se afirma vigencia 2026 ni disponibilidad en farmacias.",
+      "contenido_envase": "5 ml",
+      "correcciones": [
+        {
+          "campo": "presentacion_comercial",
+          "valor_anterior": "Frasco x 5 ml",
+          "valor_corregido": "Frasco",
+          "fuente_respaldo": "Verificación visual 12C-D: la imagen de la página muestra solo el recipiente; el contenido se mantiene en contenido_envase."
+        }
+      ],
+      "verificacion": {
+        "codigo_cup": "Extracción textual 2025 + contraste CBM 2018",
+        "denominacion": "Extracción textual 2025 + contraste CBM 2018",
+        "principios_activos": "Extracción textual 2025 + contraste CBM 2018",
+        "concentracion": "Extracción textual 2025 + contraste CBM 2018",
+        "forma_farmaceutica": "Extracción textual 2025 + contraste CBM 2018",
+        "presentacion_comercial": "Extracción textual 2025; sin verificación visual",
+        "contenido_envase": "Extracción textual 2025; sin verificación visual",
+        "niveles_distribucion": "No recuperado de forma fiable",
+        "pagina_fuente": "Marcador de página del texto extraído; sin verificación visual",
+        "verificacion_visual": "Realizada el 2026-11-29 sobre imagen renderizada de la página impresa indicada"
+      },
+      "verificacion_visual": {
+        "estado": "verificado",
+        "fecha": "2026-11-29",
+        "metodo": "Renderizado de la página del PDF a PNG (Windows.Data.Pdf) y examen visual directo",
+        "pagina_imprimida_revisada": 13,
+        "campos_confirmados_visualmente": [
+          "codigo_cup",
+          "nombre",
+          "principios_activos",
+          "orden_principios",
+          "concentracion",
+          "forma_farmaceutica",
+          "presentacion_comercial",
+          "contenido_envase",
+          "pagina_fuente"
+        ],
+        "campos_pendientes": [
+          "niveles_distribucion (no incorporados: celdas estrechas, sin asignación fiable)"
+        ],
+        "discrepancia_detectada": null,
+        "observaciones": "CUP leído en dos líneas de la columna y concatenado sin cambiar dígitos. La presencia en el CBM 2025 no implica vigencia ni disponibilidad en 2026."
+      }
+    }
+  ],
+  "correccion_12c_b": {
+    "fecha": "2026-11-29",
+    "alcance": "Revisión documental de los 20 registros; sin verificación visual directa (el entorno no renderiza PDF).",
+    "metodo": "Extracción textual del PDF 2025 + contraste con el CBM 2018 de CECMED/MINSAP."
+  },
+  "correccion_12c_b1": {
+    "fecha": "2026-11-29",
+    "alcance": "Dos correcciones documentales puntuales; sin nueva revisión de los 20 registros.",
+    "registros_afectados": [
+      "33892401060000",
+      "33896207730000"
+    ]
+  },
+  "verificacion_visual_12c_d": {
+    "fecha": "2026-11-29",
+    "pdf": "cuba-neml-2025.pdf",
+    "sha256": "3fc4a5a14236ee44db7ba9ed363e4f669004308f4df48afb14fff19111271814",
+    "paginas_imprimidas_revisadas": [
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "metodo": "Windows.Data.Pdf -> PNG -> examen visual directo",
+    "resultados": {
+      "verificado": 19,
+      "parcialmente_verificado": 0,
+      "pendiente": 0,
+      "discrepancia": 1
+    },
+    "nota": "El único caso de discrepancia se corrigió con evidencia visual (Amoxicilina + Sulbactam)."
+  }
+}

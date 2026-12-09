@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Historial de auditoría · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Solo lectura</p>
+    <h1>Historial de auditoría</h1>
+    <p class="panel__lead">
+        Consulta las operaciones administrativas registradas: quién las realizó,
+        qué operación fue, sobre qué registro actuó y cuándo ocurrió.
+    </p>
+</header>
+
+<div class="toolbar">
+    <a class="button button--ghost" href="{% url 'admin_dashboard' %}">
+        <span aria-hidden="true">←</span> Volver al panel
+    </a>
+</div>
+
+<form class="filters" method="get" action="{% url 'audit_list' %}">
+    <div class="filters__field filters__field--grow">
+        <label class="form__label" for="filtro-operacion">Operación</label>
+        <select id="filtro-operacion" name="operacion">
+            <option value="">Todas</option>
+            {% for valor, etiqueta in operaciones %}
+                <option value="{{ valor }}"{% if filtros.operacion == valor %} selected{% endif %}>
+                    {{ etiqueta }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-actor">Responsable</label>
+        <select id="filtro-actor" name="actor">
+            <option value="">Todos</option>
+            {% for cuenta in usuarios %}
+                <option value="{{ cuenta.pk }}"{% if filtros.actor == cuenta.pk|stringformat:'s' %} selected{% endif %}>
+                    {{ cuenta.username }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-desde">Desde</label>
+        <input id="filtro-desde" type="date" name="desde" value="{{ filtros.desde }}">
+    </div>
+    <div class="filters__field">
+        <label class="form__label" for="filtro-hasta">Hasta</label>
+        <input id="filtro-hasta" type="date" name="hasta" value="{{ filtros.hasta }}">
+    </div>
+    <div class="filters__actions">
+        <button class="button" type="submit">Filtrar</button>
+        <a class="button button--ghost" href="{% url 'audit_list' %}">Limpiar</a>
+    </div>
+</form>
+
+{% if registros %}
+    <div class="table-wrap">
+        <table class="table">
+            <caption class="visually-hidden">
+                Registros de auditoría de la plataforma, ordenados del más reciente al más antiguo.
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Fecha y hora</th>
+                    <th scope="col">Responsable</th>
+                    <th scope="col">Operación</th>
+                    <th scope="col">Objeto afectado</th>
+                    <th scope="col">Descripción</th>
+                    <th scope="col">Resultado</th>
+                    <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registro in registros %}
+                    <tr>
+                        <td data-label="Fecha y hora">{{ registro.fecha|date:"d/m/Y H:i" }}</td>
+                        <td data-label="Responsable">
+                            {% if registro.actor %}
+                                {{ registro.actor.get_full_name|default:registro.actor_username }}
+                            {% else %}
+                                {{ registro.actor_username|default:"Usuario eliminado" }}
+                            {% endif %}
+                        </td>
+                        <td data-label="Operación">
+                            <span class="badge">{{ registro.get_operacion_display }}</span>
+                        </td>
+                        <td data-label="Objeto afectado">{{ registro.objeto_afectado }}</td>
+                        <td data-label="Descripción">{{ registro.descripcion }}</td>
+                        <td data-label="Resultado">
+                            <span class="badge badge--success">{{ registro.get_resultado_display }}</span>
+                        </td>
+                        <td data-label="Acciones">
+                            <a class="table__action" href="{% url 'audit_detail' registro.pk %}">
+                                Ver detalle
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Paginación de auditoría">
+            {% if page_obj.has_previous %}
+                <a class="button button--ghost button--small"
+                   href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+                    ← Anterior
+                </a>
+            {% endif %}
+            <span class="pagination__status">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+            </span>
+            {% if page_obj.has_next %}
+                <a class="button button--ghost button--small"
+                   href="?{% if filtros_qs %}{{ filtros_qs }}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+                    Siguiente →
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="notice notice--info" role="status">
+        No se encontraron registros con los filtros seleccionados.
+    </div>
+{% endif %}
+
+<div class="notice notice--info" role="status">
+    Este historial es de solo lectura. Los registros se generan automáticamente
+    desde los servicios de la plataforma y no se pueden modificar ni eliminar
+    desde la interfaz.
+</div>
+{% endblock %}

@@ -1,14 +1,15 @@
 """Comprobaciones de la configuración inicial del proyecto.
 
-Estas pruebas no tocan la base de datos: verifican que las aplicaciones, las
-plantillas, los archivos estáticos y la página provisional están configurados.
+Verifican que las aplicaciones, las plantillas, los archivos estáticos y la
+portada pública están configurados. La portada consulta el territorio para
+construir sus filtros, por eso la prueba de respuesta usa ``TestCase``.
 """
 
 from pathlib import Path
 
 from django.apps import apps
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import TestCase
 
 APLICACIONES_DEL_PROYECTO = {
     "accounts",
@@ -20,7 +21,7 @@ APLICACIONES_DEL_PROYECTO = {
 }
 
 
-class ConfiguracionDelProyectoTests(SimpleTestCase):
+class ConfiguracionDelProyectoTests(TestCase):
     def test_aplicaciones_registradas(self):
         """Las seis aplicaciones del proyecto deben estar en INSTALLED_APPS."""
         etiquetas = {config.label for config in apps.get_app_configs()}

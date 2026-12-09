@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ farmacia.nombre }} · MedicamentosCuba{% endblock %}
+
+{% block content %}
+<header class="panel__header">
+    <p class="eyebrow">Administración · Farmacias</p>
+    <h1>{{ farmacia.nombre }}</h1>
+    <p class="panel__lead">Ficha de la farmacia y su contexto territorial.</p>
+</header>
+<div class="toolbar">
+    <a class="button" href="{% url 'farmacia_update' farmacia.pk %}">Editar</a>
+    <a class="button button--ghost" href="{% url 'farmacia_toggle_estado' farmacia.pk %}">Cambiar estado</a>
+    <a class="button button--ghost" href="{% url 'farmacia_list' %}"><span aria-hidden="true">←</span> Volver al listado</a>
+</div>
+<section class="detail-card">
+    <h2>Datos de la farmacia</h2>
+    <dl class="detail-grid">
+        <div><dt>Código interno</dt><dd>{{ farmacia.codigo }}</dd></div>
+        <div><dt>Código CoDPA</dt><dd>{{ farmacia.municipio.codigo }}</dd></div>
+        <div><dt>Nombre</dt><dd>{{ farmacia.nombre }}</dd></div>
+        <div><dt>Municipio</dt><dd><a href="{% url 'municipio_detail' farmacia.municipio.pk %}">{{ farmacia.municipio.nombre }}</a></dd></div>
+        <div><dt>Provincia</dt><dd>{{ farmacia.municipio.provincia.nombre }}</dd></div>
+        <div><dt>Dirección</dt><dd>{{ farmacia.direccion }}</dd></div>
+        <div><dt>Punto de referencia</dt><dd>{{ farmacia.punto_referencia|default:"—" }}</dd></div>
+        <div><dt>Teléfono</dt><dd>{{ farmacia.telefono|default:"—" }}</dd></div>
+        <div><dt>Coordenadas</dt><dd>{% if farmacia.latitud and farmacia.longitud %}{{ farmacia.latitud }}, {{ farmacia.longitud }}{% else %}—{% endif %}</dd></div>
+        <div><dt>Estado</dt><dd>{% if farmacia.activa %}<span class="badge badge--success">Activa</span>{% else %}<span class="badge badge--muted">Suspendida</span>{% endif %}</dd></div>
+        <div><dt>Fecha de registro</dt><dd>{{ farmacia.fecha_registro|date:"d/m/Y" }}</dd></div>
+    </dl>
+</section>
+<section class="detail-card">
+    <h2>Asignaciones recientes</h2>
+    {% if asignaciones %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th scope="col">Trabajador</th><th scope="col">Desde</th><th scope="col">Hasta</th><th scope="col">Estado</th></tr></thead>
+            <tbody>
+                {% for asignacion in asignaciones %}
+                <tr>
+                    <td data-label="Trabajador">{{ asignacion.trabajador.username }}</td>
+                    <td data-label="Desde">{{ asignacion.fecha_inicio|date:"d/m/Y" }}</td>
+                    <td data-label="Hasta">{{ asignacion.fecha_fin|date:"d/m/Y"|default:"—" }}</td>
+                    <td data-label="Estado">{% if asignacion.activa %}<span class="badge badge--success">Activa</span>{% else %}<span class="badge badge--muted">Cerrada</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<p class="detail-note">Todavía no hay asignaciones registradas para esta farmacia.</p>{% endif %}
+</section>
+{% endblock %}
